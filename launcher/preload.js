@@ -107,6 +107,7 @@ contextBridge.exposeInMainWorld('onix', {
   onInstallProgress: (cb) => ipcRenderer.on('install:progress', (_e, v) => cb(v)),
 
   launch: (profileId, quick) => invoke('game:launch', profileId, quick),
+  openOneClient: () => invoke('app:openOneClient'),
   warmup: () => invoke('game:warmup'),
   stopGame: () => invoke('game:stop'),
 
