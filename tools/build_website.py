@@ -34,8 +34,6 @@ LANGS = {
             'help.html': ('Onix Help', 'Answers to common questions and help when something does not work.'),
         },
         'menu_label': 'Menu',
-        'closed': '<b>Onix Client is closed.</b> It is no longer developed and does not start Minecraft any more – switch to OneClient.',
-        'closed_link': 'Get OneClient',
         'notice': 'Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.',
         'switch': ('Deutsch', 'de/'),
         'categories': {
@@ -62,8 +60,6 @@ LANGS = {
             'help.html': ('Onix Hilfe', 'Antworten auf häufige Fragen und Hilfe bei Problemen mit Onix.'),
         },
         'menu_label': 'Menü',
-        'closed': '<b>Onix Client ist eingestellt.</b> Es wird nicht mehr weiterentwickelt und startet Minecraft nicht mehr – wechsle zu OneClient.',
-        'closed_link': 'OneClient holen',
         'notice': 'Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.',
         'switch': ('English', '../'),
         'categories': {
@@ -122,7 +118,6 @@ def frame(lang, file, body, count):
 {switch}
     </nav>
   </header>
-  <div class="closed-banner" role="status"><span>{L['closed']}</span> <a href="https://polyfrost.org/projects/oneclient">{L['closed_link']} →</a></div>
 
 {body.strip()}
 
