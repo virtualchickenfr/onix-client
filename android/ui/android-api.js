@@ -551,10 +551,7 @@
     onInstallProgress: on('install:progress'),
 
     // play: the app downloads the game, signs in and starts it (its own progress bar shows the steps)
-    // Onix Client is closed (js/closed.js): no more game starts; the closing screen links to OneClient
-    openOneClient: () => call('openUrl', 'https://polyfrost.org/projects/oneclient').catch(() => {}),
-    launch: async () => ({ ok: false, error: 'Onix Client is closed – switch to OneClient.' }),
-    launchBeforeClosing: async (profileId) => {
+    launch: async (profileId) => {
       try {
         const id = await activeId(profileId);
         const meta = await prefs.get('profileMeta', {});
