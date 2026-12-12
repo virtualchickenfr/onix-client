@@ -2,6 +2,11 @@
 
 <h1 align="center">Onix Client</h1>
 
+> [!IMPORTANT]
+> **Onix Client is closed.** It is no longer developed, and since version 1.2.0 the launcher no longer starts
+> Minecraft. Please switch to **[OneClient](https://polyfrost.org/projects/oneclient)**. Your worlds, servers and
+> settings stay in your Onix folders and can be copied over. The code stays here under the MIT License.
+
 <p align="center">
   A free Minecraft Java client with 294 modules, a launcher for Windows, macOS, Linux and Android, and automatic updates.<br>
   <b>Minecraft 1.21.1 – 1.21.11 · Fabric</b>

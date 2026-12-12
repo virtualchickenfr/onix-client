@@ -910,7 +910,11 @@ app.whenReady().then(() => {
     return true;
   });
 
+  // Onix Client is closed: the window only points to OneClient (js/closed.js), and the game is not started any more
+  ipcMain.handle('app:openOneClient', () => shell.openExternal('https://polyfrost.org/projects/oneclient'));
   ipcMain.handle('game:launch', async (_e, profileId, quick) => {
+    return { ok: false, error: 'Onix Client is closed – switch to OneClient.' };
+    // eslint-disable-next-line no-unreachable
     if (running) return { ok: false, error: 'Minecraft is already running.' };
     if (profileId && profiles.list().some((p) => p.id === profileId)) profiles.select(profileId);
     running = true;

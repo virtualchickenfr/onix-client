@@ -273,3 +273,9 @@ kbd { display: inline-block; min-width: 28px; padding: 3px 9px; border-radius: 7
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Onix Client is closed: a line under the navigation on every page */
+.closed-banner { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: center; text-align: center;
+  padding: 12px 20px; background: rgba(255, 90, 80, 0.12); border-bottom: 1px solid rgba(255, 90, 80, 0.28); color: #f1d4d0; font-size: 14.5px; }
+.closed-banner b { color: #ff8a7d; }
+.closed-banner a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
