@@ -223,3 +223,17 @@ body.one .topnav .nav-item.active > svg { color: var(--accent-2); }
 body.one .pv-icon, body.one .pcard-icon, body.one .ticon, body.one .tile-ico {
   box-shadow: none !important; border: 1px solid var(--line-2); border-radius: 12px !important; text-shadow: none; font-family: var(--font); font-weight: 600;
 }
+
+/* ---- Onix Client is closed (js/closed.js): one calm screen over everything */
+.closed-screen {
+  position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 32px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(43, 75, 255, 0.16), transparent 60%), #07090c;
+  -webkit-app-region: drag;
+}
+.closed-card { max-width: 560px; text-align: center; -webkit-app-region: no-drag; }
+.closed-logo { width: 72px; height: 72px; margin-bottom: 18px; }
+.closed-card h1 { font-size: 30px; font-weight: 700; margin: 0 0 14px; color: #e6e9ff; }
+.closed-card p { color: #a3a8bd; line-height: 1.55; margin: 0 0 10px; }
+.closed-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 22px 0 14px; }
+.closed-hint { font-size: 12.5px; color: #6f7486 !important; }
+.closed-close { position: absolute; top: 12px; right: 12px; -webkit-app-region: no-drag; }

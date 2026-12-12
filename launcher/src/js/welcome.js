@@ -71,6 +71,7 @@ async function renderPvBundles(seq) {
 // ---------------------------------------------------------------- welcome steps
 
 async function maybeWelcome() {
+  if (typeof ONIX_CLOSED !== 'undefined' && ONIX_CLOSED) return;   // closed: no welcome steps (js/closed.js)
   const s = await api.getSettings();
   if (s.welcomed) return;
   const picked = new Set(['qol']);

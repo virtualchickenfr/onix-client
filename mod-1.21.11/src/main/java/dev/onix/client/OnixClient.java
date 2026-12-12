@@ -184,8 +184,13 @@ public class OnixClient implements ClientModInitializer {
         });
 
         // Notifications are also drawn on top of menus.
-        ScreenEvents.AFTER_INIT.register((client, screen, w, h) ->
-                ScreenEvents.afterRender(screen).register((s, context, mouseX, mouseY, delta) -> Notifications.render(context)));
+        ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
+            ScreenEvents.afterRender(screen).register((s, context, mouseX, mouseY, delta) -> Notifications.render(context));
+            // Onix Client is closed: every main menu says where to go now
+            if (screen instanceof net.minecraft.client.gui.screens.TitleScreen || screen instanceof dev.onix.client.gui.OnixTitleScreen) {
+                ScreenEvents.afterRender(screen).register((s, context, mouseX, mouseY, delta) -> closedNotice(context, s.width));
+            }
+        });
 
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (world.isClientSide()) CombatTracker.onAttack(entity);
@@ -221,6 +226,19 @@ public class OnixClient implements ClientModInitializer {
     }
 
     /** Loads the profile linked to the server you just joined. */
+    /** Onix Client is closed: a line at the top of the main menu pointing to OneClient. */
+    private static void closedNotice(net.minecraft.client.gui.GuiGraphics ctx, int width) {
+        var font = Minecraft.getInstance().font;
+        boolean de = CONFIG != null && "Deutsch".equals(CONFIG.language.get());
+        String a = de ? "Onix Client ist eingestellt – wechsle zu OneClient" : "Onix Client is closed – switch to OneClient";
+        String b = "polyfrost.org/projects/oneclient";
+        int w = Math.max(font.width(a), font.width(b)) + 20;
+        int x = (width - w) / 2;
+        ctx.fill(x, 4, x + w, 31, 0xD0000000);
+        ctx.drawCenteredString(font, a, width / 2, 8, 0xFFFF7A6B);
+        ctx.drawCenteredString(font, b, width / 2, 19, 0xFFB4B4BC);
+    }
+
     private static boolean switchProfileForServer(Minecraft client) {
         if (!CONFIG.autoSwitchProfiles.isOn() || client.getCurrentServer() == null) return false;
         String profile = CONFIG.serverProfiles.get(client.getCurrentServer().ip.toLowerCase(Locale.ROOT));
