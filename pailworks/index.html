@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pailworks — Custom Minecraft plugins</title>
+  <meta name="description" content="Custom Minecraft server plugins for Paper, Spigot, Folia and Velocity. Full source code, configurable, fixed prices from €5 and a fixed delivery time.">
+  <meta property="og:title" content="Pailworks — Custom Minecraft plugins">
+  <meta property="og:description" content="Plugins for Paper, Spigot, Folia and Velocity. Full source code, a config for every message, fixed prices from €5.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* set the theme before the first paint, so the page never flashes in the wrong colours */
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="/" aria-label="Pailworks, home">Pailworks</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#included">What you get</a>
+        <a href="#process">How it works</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#request">Request a plugin</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal" style="--i:0">Custom Minecraft plugins</p>
+          <h1 class="reveal" style="--i:1">Plugins built for <em>your</em> server, not everyone’s.</h1>
+          <p class="lead reveal" style="--i:2">
+            Tell us what your server needs. We write it for Paper, Spigot, Folia or Velocity,
+            with clean source code, a config for every message and a fixed delivery time.
+          </p>
+          <div class="hero-actions reveal" style="--i:3">
+            <a class="btn btn-primary" href="#request">
+              Request a plugin
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#pricing">From €5 · See pricing</a>
+          </div>
+          <ul class="platforms reveal" style="--i:4" aria-label="Supported server software">
+            <li>Paper</li><li>Spigot</li><li>Folia</li><li>Velocity</li><li>BungeeCord</li>
+          </ul>
+        </div>
+
+        <figure class="editor reveal" style="--i:2" aria-label="Example: the config file of a custom auction house plugin">
+          <div class="editor-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tab is-active">config.yml</span>
+            <span class="tab">plugin.yml</span>
+            <span class="editor-tag">Example</span>
+          </div>
+          <pre class="code" tabindex="0"><code><span class="ln"><span class="c"># AuctionHouse · every value can be changed</span></span>
+<span class="ln"><span class="k">auction</span>:</span>
+<span class="ln">  <span class="k">max-listings-per-player</span>: <span class="n">5</span></span>
+<span class="ln">  <span class="k">duration</span>: <span class="s">48h</span></span>
+<span class="ln">  <span class="k">tax-percent</span>: <span class="n">2.5</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="k">messages</span>:</span>
+<span class="ln">  <span class="k">listed</span>: <span class="s">"&lt;green&gt;Listed &lt;item&gt; for &lt;price&gt;."</span></span>
+<span class="ln">  <span class="k">sold</span>: <span class="s">"&lt;gold&gt;&lt;buyer&gt; bought your &lt;item&gt;!"</span></span>
+<span class="ln"></span>
+<span class="ln"><span class="k">storage</span>: <span class="s">mysql</span>   <span class="c"># or sqlite</span></span></code></pre>
+          <figcaption class="editor-foot">
+            <span class="status"><i aria-hidden="true"></i>Compiles for Paper 1.21 · Folia-safe</span>
+            <span class="mono">AuctionHouse-1.0.0.jar</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- What you get -->
+    <section class="section" id="included">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Included in every order</p>
+          <h2>Four things you never have to ask for.</h2>
+        </header>
+        <div class="included">
+          <article class="card reveal" style="--i:0">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></svg>
+            <h3>Full source code</h3>
+            <p>You get the finished <span class="mono">.jar</span> and the complete source. It’s yours to keep, change and build on.</p>
+          </article>
+          <article class="card reveal" style="--i:1">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+            <h3>Configurable</h3>
+            <p>Messages, colours, limits and settings live in <span class="mono">config.yml</span>. No rebuild to change a word.</p>
+          </article>
+          <article class="card reveal" style="--i:2">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+            <h3>Bug fixes included</h3>
+            <p>If something we built doesn’t work as agreed, we fix it for free. Up to 60 days, depending on the package.</p>
+          </article>
+          <article class="card reveal" style="--i:3">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M9.5 3h5"/></svg>
+            <h3>Fixed delivery time</h3>
+            <p>Every package has a delivery time. You know the day your plugin arrives before you say yes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section" id="process">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>From idea to <em>.jar</em> in four steps.</h2>
+        </header>
+        <ol class="steps">
+          <li class="reveal" style="--i:0">
+            <span class="step-num">01</span>
+            <h3>Tell us what you need</h3>
+            <p>Fill in the request form. A few sentences are enough. Screenshots or examples help.</p>
+          </li>
+          <li class="reveal" style="--i:1">
+            <span class="step-num">02</span>
+            <h3>Get a fixed quote</h3>
+            <p>We reply with the package, the price and the delivery date. Nothing is built before you agree.</p>
+          </li>
+          <li class="reveal" style="--i:2">
+            <span class="step-num">03</span>
+            <h3>We build it</h3>
+            <p>Written for your server software and Minecraft version, tested on a real server.</p>
+          </li>
+          <li class="reveal" style="--i:3">
+            <span class="step-num">04</span>
+            <h3>Delivery &amp; support</h3>
+            <p>You get the <span class="mono">.jar</span>, the source and a short setup guide. Bug fixes are included.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Pricing
+         The six packages. Price, delivery time and bug-fix period are final.
+         The package NAMES and the one-line SCOPES are placeholders: replace them with the real contents. -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Pricing</p>
+          <h2>Fixed prices. No hourly surprises.</h2>
+          <p class="sub">Pick the package that fits, or choose “Not sure yet” in the form and we’ll tell you which one it is.</p>
+        </header>
+
+        <div class="plans">
+          <article class="plan reveal" style="--i:0">
+            <header>
+              <h3>Fix</h3>
+              <p class="price"><span class="cur">€</span>5</p>
+              <p class="scope">A small change or fix to an existing plugin or config.</p>
+            </header>
+            <dl class="terms">
+              <div><dt>Delivery</dt><dd>1–2 days</dd></div>
+              <div><dt>Bug fixes</dt><dd class="muted">Not included</dd></div>
+            </dl>
+            <a class="btn btn-quiet plan-btn" href="#request" data-package="Fix (€5)">Choose Fix</a>
+          </article>
+
+          <article class="plan reveal" style="--i:1">
+            <header>
+              <h3>Command</h3>
+              <p class="price"><span class="cur">€</span>10</p>
+              <p class="scope">One simple command or event, with permissions and messages.</p>
+            </header>
+            <dl class="terms">
+              <div><dt>Delivery</dt><dd>1–2 days</dd></div>
+              <div><dt>Bug fixes</dt><dd>14 days</dd></div>
+            </dl>
+            <a class="btn btn-quiet plan-btn" href="#request" data-package="Command (€10)">Choose Command</a>
+          </article>
+
+          <article class="plan reveal" style="--i:2">
+            <header>
+              <h3>Feature</h3>
+              <p class="price"><span class="cur">€</span>20</p>
+              <p class="scope">A small feature with its own menu (GUI) and settings.</p>
+            </header>
+            <dl class="terms">
+              <div><dt>Delivery</dt><dd>3–5 days</dd></div>
+              <div><dt>Bug fixes</dt><dd>21 days</dd></div>
+            </dl>
+            <a class="btn btn-quiet plan-btn" href="#request" data-package="Feature (€20)">Choose Feature</a>
+          </article>
+
+          <article class="plan reveal" style="--i:3">
+            <header>
+              <h3>System</h3>
+              <p class="price"><span class="cur">€</span>45</p>
+              <p class="scope">A complete system, like a shop, quests, ranks or kits.</p>
+            </header>
+            <dl class="terms">
+              <div><dt>Delivery</dt><dd>3–5 days</dd></div>
+              <div><dt>Bug fixes</dt><dd>30 days</dd></div>
+            </dl>
+            <a class="btn btn-quiet plan-btn" href="#request" data-package="System (€45)">Choose System</a>
+          </article>
+
+          <article class="plan reveal" style="--i:4">
+            <header>
+              <h3>Advanced</h3>
+              <p class="price"><span class="cur">€</span>75</p>
+              <p class="scope">A large system with a database (MySQL or SQLite) and an API.</p>
+            </header>
+            <dl class="terms">
+              <div><dt>Delivery</dt><dd>1–2 weeks</dd></div>
+              <div><dt>Bug fixes</dt><dd>45 days</dd></div>
+            </dl>
+            <a class="btn btn-quiet plan-btn" href="#request" data-package="Advanced (€75)">Choose Advanced</a>
+          </article>
+
+          <article class="plan reveal" style="--i:5">
+            <header>
+              <h3>Network</h3>
+              <p class="price"><span class="cur">€</span>100</p>
+              <p class="scope">A complex plugin across servers, synced through Velocity or BungeeCord.</p>
+            </header>
+            <dl class="terms">
+              <div><dt>Delivery</dt><dd>1–2 weeks</dd></div>
+              <div><dt>Bug fixes</dt><dd>60 days</dd></div>
+            </dl>
+            <a class="btn btn-quiet plan-btn" href="#request" data-package="Network (€100)">Choose Network</a>
+          </article>
+        </div>
+
+        <p class="plans-note reveal">
+          Every package includes the <strong>full source code</strong>, a <strong>config.yml</strong> for messages and settings,
+          and a <strong>fixed delivery time</strong>. Bug fixes cover problems with what we built, not new features. Prices in euros.
+        </p>
+      </div>
+    </section>
+
+    <!-- Request form -->
+    <section class="section section-request" id="request">
+      <div class="container request-grid">
+        <header class="request-head reveal">
+          <p class="eyebrow">Request a plugin</p>
+          <h2>Tell us about your <em>idea</em>.</h2>
+          <p class="sub">It takes about two minutes. We read every request and reply on Discord or by email with a fixed price and a delivery date.</p>
+          <ul class="checklist">
+            <li>No payment to send a request</li>
+            <li>Nothing is built before you agree</li>
+            <li>Paper, Spigot, Folia, Velocity, BungeeCord</li>
+          </ul>
+        </header>
+
+        <div class="form-card reveal" style="--i:1">
+          <form id="request-form" novalidate>
+            <div class="row two">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" enterkeyhint="next" maxlength="80" required placeholder="Alex">
+                <p class="hint" data-error-for="name"></p>
+              </div>
+              <div class="field">
+                <label for="f-discord">Discord username</label>
+                <input id="f-discord" name="discord" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" maxlength="40" placeholder="alex_builds">
+                <p class="hint" data-error-for="discord"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-email">Email <span class="opt">optional if you gave a Discord name</span></label>
+              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" maxlength="120" placeholder="alex@example.com">
+              <p class="hint" data-error-for="email"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-package">Package</label>
+              <div class="select">
+                <select id="f-package" name="package">
+                  <option>Not sure yet</option>
+                  <option>Fix (€5)</option>
+                  <option>Command (€10)</option>
+                  <option>Feature (€20)</option>
+                  <option>System (€45)</option>
+                  <option>Advanced (€75)</option>
+                  <option>Network (€100)</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="field">
+              <legend>Server software</legend>
+              <div class="chips" role="radiogroup">
+                <label class="chip"><input type="radio" name="software" value="Paper" checked><span>Paper</span></label>
+                <label class="chip"><input type="radio" name="software" value="Spigot"><span>Spigot</span></label>
+                <label class="chip"><input type="radio" name="software" value="Folia"><span>Folia</span></label>
+                <label class="chip"><input type="radio" name="software" value="Velocity"><span>Velocity</span></label>
+                <label class="chip"><input type="radio" name="software" value="BungeeCord"><span>BungeeCord</span></label>
+              </div>
+            </fieldset>
+
+            <div class="row two">
+              <div class="field">
+                <label for="f-version">Minecraft version</label>
+                <input id="f-version" name="version" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" maxlength="20" placeholder="1.21.4">
+                <p class="hint" data-error-for="version"></p>
+              </div>
+              <div class="field">
+                <label for="f-budget">Budget <span class="opt">optional</span></label>
+                <div class="affix">
+                  <span aria-hidden="true">€</span>
+                  <input id="f-budget" name="budget" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" maxlength="12" placeholder="45">
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-desc">What should the plugin do?</label>
+              <textarea id="f-desc" name="description" rows="5" maxlength="3000" required enterkeyhint="enter"
+                placeholder="For example: an auction house with a GUI. Players can list up to 5 items for 48 hours, the server takes 2.5% tax. Should work with Vault."></textarea>
+              <div class="field-foot">
+                <p class="hint" data-error-for="description"></p>
+                <span class="count mono" id="desc-count" aria-live="polite">0 / 3000</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-deadline">Deadline <span class="opt">optional</span></label>
+              <input id="f-deadline" name="deadline" type="date">
+            </div>
+
+            <!-- spam trap: people never see or fill this field -->
+            <div class="trap" aria-hidden="true">
+              <label for="f-website">Website</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="consent">
+              <input type="checkbox" name="consent" id="f-consent" required>
+              <span>I agree that my details are used to answer this request, as described in the <a href="/privacy">privacy policy</a>.</span>
+            </label>
+            <p class="hint" data-error-for="consent"></p>
+
+            <button class="btn btn-primary btn-block" type="submit" id="submit">
+              <span class="label">Send request</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+            <p class="form-error" id="form-error" role="alert"></p>
+          </form>
+
+          <div class="sent" id="sent" hidden tabindex="-1">
+            <svg class="sent-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="m16 27 7 7 13-15"/></svg>
+            <h3>Request sent</h3>
+            <p>Thanks! We’ll get back to you on Discord or by email with a price and a delivery date.</p>
+            <button class="btn btn-quiet" type="button" id="send-another">Send another request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="wordmark" href="/">Pailworks</a>
+        <p class="fine">Custom plugins for Minecraft servers.</p>
+      </div>
+      <nav class="footer-links" aria-label="Legal">
+        <a href="/imprint">Imprint</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+      <div class="theme" role="radiogroup" aria-label="Colour theme">
+        <button type="button" role="radio" data-theme-choice="system" aria-checked="true">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" class="fill"/></svg>System
+        </button>
+        <button type="button" role="radio" data-theme-choice="light" aria-checked="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M4.7 15.3 6 14M14 6l1.3-1.3"/></svg>Light
+        </button>
+        <button type="button" role="radio" data-theme-choice="dark" aria-checked="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 12.2A6.5 6.5 0 0 1 7.8 4a6.5 6.5 0 1 0 8.2 8.2z"/></svg>Dark
+        </button>
+      </div>
+    </div>
+    <div class="container">
+      <p class="fine disclaimer">© <span id="year">2026</span> Pailworks. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    </div>
+  </footer>
+</body>
+</html>
