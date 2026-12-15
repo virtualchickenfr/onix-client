@@ -4,26 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Privacy policy — Pailworks</title>
+  <meta name="description" content="How Pailworks handles personal data.">
   <meta name="robots" content="noindex">
+  <meta property="og:title" content="Privacy policy — Pailworks">
+  <meta property="og:description" content="How Pailworks handles personal data.">
+  <meta property="og:type" content="website">
   <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>(function () { document.documentElement.classList.add('js'); try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();</script>
   <link rel="stylesheet" href="/assets/style.css">
   <script src="/assets/site.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+
   <header class="nav" id="nav">
     <div class="nav-inner">
       <a class="wordmark" href="/" aria-label="Pailworks, home">Pailworks</a>
-      <span style="margin-right:auto"></span>
-      <a class="btn btn-primary btn-sm" href="/#request">Request a plugin</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/pricing">Pricing</a>
+        <a href="/process">Process</a>
+        <a href="/faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-cta" href="/request">Request a plugin</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
     </div>
+    <nav class="menu" id="menu" aria-label="Menu" hidden>
+      <a href="/pricing" style="--i:0">Pricing</a>
+      <a href="/process" style="--i:1">Process</a>
+      <a href="/faq" style="--i:2">FAQ</a>
+      <a href="/request" style="--i:3">Request a plugin</a>
+    </nav>
   </header>
 
-  <main class="legal">
+  <main id="main" class="legal">
+
     <div class="container">
-      <p class="eyebrow">Legal</p>
+      <p class="crumb"><a href="/">Pailworks</a><span aria-hidden="true">/</span>Legal</p>
       <h1>Privacy policy</h1>
       <p>This page explains which personal data this website processes, why, and what your rights are.</p>
 
@@ -61,14 +81,36 @@
 
   <footer class="footer">
     <div class="container footer-grid">
-      <div>
+      <div class="footer-brand">
         <a class="wordmark" href="/">Pailworks</a>
-        <p class="fine">Custom plugins for Minecraft servers.</p>
+        <p class="fine">Custom plugins for Minecraft servers.<br>Paper · Spigot · Folia · Velocity · BungeeCord</p>
       </div>
-      <nav class="footer-links" aria-label="Legal">
+      <nav class="footer-col" aria-label="Pages">
+        <p class="footer-h">Pages</p>
+        <a href="/pricing">Pricing</a>
+        <a href="/process">Process</a>
+        <a href="/faq">FAQ</a>
+        <a href="/request">Request a plugin</a>
+      </nav>
+      <nav class="footer-col" aria-label="Legal">
+        <p class="footer-h">Legal</p>
         <a href="/imprint">Imprint</a>
         <a href="/privacy" aria-current="page">Privacy</a>
       </nav>
+      <div class="theme" role="radiogroup" aria-label="Colour theme">
+        <button type="button" role="radio" data-theme-choice="system" aria-checked="true">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" class="fill"/></svg>System
+        </button>
+        <button type="button" role="radio" data-theme-choice="light" aria-checked="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M4.7 15.3 6 14M14 6l1.3-1.3"/></svg>Light
+        </button>
+        <button type="button" role="radio" data-theme-choice="dark" aria-checked="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 12.2A6.5 6.5 0 0 1 7.8 4a6.5 6.5 0 1 0 8.2 8.2z"/></svg>Dark
+        </button>
+      </div>
+    </div>
+    <div class="container">
+      <p class="fine disclaimer">© <span id="year">2026</span> Pailworks. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
     </div>
   </footer>
 </body>

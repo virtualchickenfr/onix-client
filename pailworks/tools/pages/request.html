@@ -1,0 +1,124 @@
+title: Request a plugin — Pailworks
+description: Send a request for a custom Minecraft plugin. Free and without obligation: you get a fixed price and a delivery date before anything is built.
+---
+
+    <!-- Request form -->
+    <section class="section section-request request-page" id="request">
+      <div class="container request-grid">
+        <header class="request-head">
+          <p class="crumb"><a href="/">Pailworks</a><span aria-hidden="true">/</span>Request</p>
+          <h1 data-split>Tell us about your <em>idea</em>.</h1>
+          <p class="sub reveal" style="--i:3">It takes about two minutes. We read every request and reply on Discord or by email with a fixed price and a delivery date.</p>
+          <ul class="checklist reveal" style="--i:4">
+            <li>No payment to send a request</li>
+            <li>Nothing is built before you agree</li>
+            <li>Paper, Spigot, Folia, Velocity, BungeeCord</li>
+          </ul>
+        </header>
+
+        <div class="form-card reveal" style="--i:1">
+          <form id="request-form" novalidate>
+            <div class="row two">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" enterkeyhint="next" maxlength="80" required placeholder="Alex">
+                <p class="hint" data-error-for="name"></p>
+              </div>
+              <div class="field">
+                <label for="f-discord">Discord username</label>
+                <input id="f-discord" name="discord" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" maxlength="40" placeholder="alex_builds">
+                <p class="hint" data-error-for="discord"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-email">Email <span class="opt">optional if you gave a Discord name</span></label>
+              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" maxlength="120" placeholder="alex@example.com">
+              <p class="hint" data-error-for="email"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-package">Package</label>
+              <div class="select">
+                <select id="f-package" name="package">
+                  <option>Not sure yet</option>
+                  <option>Fix (€5)</option>
+                  <option>Command (€10)</option>
+                  <option>Feature (€20)</option>
+                  <option>System (€45)</option>
+                  <option>Advanced (€75)</option>
+                  <option>Network (€100)</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="field">
+              <legend>Server software</legend>
+              <div class="chips" role="radiogroup">
+                <label class="chip"><input type="radio" name="software" value="Paper" checked><span>Paper</span></label>
+                <label class="chip"><input type="radio" name="software" value="Spigot"><span>Spigot</span></label>
+                <label class="chip"><input type="radio" name="software" value="Folia"><span>Folia</span></label>
+                <label class="chip"><input type="radio" name="software" value="Velocity"><span>Velocity</span></label>
+                <label class="chip"><input type="radio" name="software" value="BungeeCord"><span>BungeeCord</span></label>
+              </div>
+            </fieldset>
+
+            <div class="row two">
+              <div class="field">
+                <label for="f-version">Minecraft version</label>
+                <input id="f-version" name="version" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" maxlength="20" placeholder="1.21.4">
+                <p class="hint" data-error-for="version"></p>
+              </div>
+              <div class="field">
+                <label for="f-budget">Budget <span class="opt">optional</span></label>
+                <div class="affix">
+                  <span aria-hidden="true">€</span>
+                  <input id="f-budget" name="budget" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" maxlength="12" placeholder="45">
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-desc">What should the plugin do?</label>
+              <textarea id="f-desc" name="description" rows="5" maxlength="3000" required enterkeyhint="enter"
+                placeholder="For example: an auction house with a GUI. Players can list up to 5 items for 48 hours, the server takes 2.5% tax. Should work with Vault."></textarea>
+              <div class="field-foot">
+                <p class="hint" data-error-for="description"></p>
+                <span class="count mono" id="desc-count" aria-live="polite">0 / 3000</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-deadline">Deadline <span class="opt">optional</span></label>
+              <input id="f-deadline" name="deadline" type="date">
+            </div>
+
+            <!-- spam trap: people never see or fill this field -->
+            <div class="trap" aria-hidden="true">
+              <label for="f-website">Website</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="consent">
+              <input type="checkbox" name="consent" id="f-consent" required>
+              <span>I agree that my details are used to answer this request, as described in the <a href="/privacy">privacy policy</a>.</span>
+            </label>
+            <p class="hint" data-error-for="consent"></p>
+
+            <button class="btn btn-primary btn-block" type="submit" id="submit">
+              <span class="label">Send request</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+            <p class="form-error" id="form-error" role="alert"></p>
+          </form>
+
+          <div class="sent" id="sent" hidden tabindex="-1">
+            <svg class="sent-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="m16 27 7 7 13-15"/></svg>
+            <h3>Request sent</h3>
+            <p>Thanks! We’ll get back to you on Discord or by email with a price and a delivery date.</p>
+            <button class="btn btn-quiet" type="button" id="send-another">Send another request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+

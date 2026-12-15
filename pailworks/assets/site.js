@@ -9,6 +9,46 @@
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
+  /* ---------- headline: words rise in one after another ---------- */
+  document.querySelectorAll('[data-split]').forEach(function (h) {
+    var i = 0;
+    Array.prototype.slice.call(h.childNodes).forEach(function (node) {
+      if (node.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          var w = document.createElement('span');
+          w.className = 'w';
+          w.style.setProperty('--w', i++);
+          w.textContent = part;
+          frag.appendChild(w);
+        });
+        h.replaceChild(frag, node);
+      } else if (node.nodeType === 1) {
+        var wrap = document.createElement('span');
+        wrap.className = 'w';
+        wrap.style.setProperty('--w', i++);
+        h.replaceChild(wrap, node);
+        wrap.appendChild(node);
+      }
+    });
+  });
+
+  /* ---------- mobile menu ---------- */
+  var menuBtn = document.querySelector('.menu-btn');
+  var menu = document.getElementById('menu');
+  if (menuBtn && menu) {
+    var setMenu = function (open) {
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.hidden = !open;
+    };
+    menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    window.matchMedia('(min-width: 821px)').addEventListener('change', function () { setMenu(false); });
+  }
+
   /* ---------- entrance motion (once per element) ---------- */
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduceMotion) {
@@ -72,15 +112,13 @@
   var DESC_MAX = 3000;
   var DESC_MIN = 20;
 
-  // "Choose …" on a plan pre-selects that package in the form
-  document.querySelectorAll('[data-package]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      var value = a.getAttribute('data-package');
-      for (var i = 0; i < packageSelect.options.length; i++) {
-        if (packageSelect.options[i].value === value) packageSelect.selectedIndex = i;
-      }
-    });
-  });
+  // "Choose …" on the pricing page links here with ?package=Name: pre-select it
+  var wanted = new URLSearchParams(location.search).get('package');
+  if (wanted) {
+    for (var i = 0; i < packageSelect.options.length; i++) {
+      if (packageSelect.options[i].value.split(' (')[0].toLowerCase() === wanted.toLowerCase()) packageSelect.selectedIndex = i;
+    }
+  }
 
   // character count
   function updateCount() {

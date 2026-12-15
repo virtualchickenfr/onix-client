@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Request a plugin — Pailworks</title>
+  <meta name="description" content="Send a request for a custom Minecraft plugin. Free and without obligation: you get a fixed price and a delivery date before anything is built.">
+  <meta property="og:title" content="Request a plugin — Pailworks">
+  <meta property="og:description" content="Send a request for a custom Minecraft plugin. Free and without obligation: you get a fixed price and a delivery date before anything is built.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function () { document.documentElement.classList.add('js'); try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();</script>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="/" aria-label="Pailworks, home">Pailworks</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/pricing">Pricing</a>
+        <a href="/process">Process</a>
+        <a href="/faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-cta" href="/request">Request a plugin</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+    <nav class="menu" id="menu" aria-label="Menu" hidden>
+      <a href="/pricing" style="--i:0">Pricing</a>
+      <a href="/process" style="--i:1">Process</a>
+      <a href="/faq" style="--i:2">FAQ</a>
+      <a href="/request" style="--i:3" aria-current="page">Request a plugin</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- Request form -->
+    <section class="section section-request request-page" id="request">
+      <div class="container request-grid">
+        <header class="request-head">
+          <p class="crumb"><a href="/">Pailworks</a><span aria-hidden="true">/</span>Request</p>
+          <h1 data-split>Tell us about your <em>idea</em>.</h1>
+          <p class="sub reveal" style="--i:3">It takes about two minutes. We read every request and reply on Discord or by email with a fixed price and a delivery date.</p>
+          <ul class="checklist reveal" style="--i:4">
+            <li>No payment to send a request</li>
+            <li>Nothing is built before you agree</li>
+            <li>Paper, Spigot, Folia, Velocity, BungeeCord</li>
+          </ul>
+        </header>
+
+        <div class="form-card reveal" style="--i:1">
+          <form id="request-form" novalidate>
+            <div class="row two">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" enterkeyhint="next" maxlength="80" required placeholder="Alex">
+                <p class="hint" data-error-for="name"></p>
+              </div>
+              <div class="field">
+                <label for="f-discord">Discord username</label>
+                <input id="f-discord" name="discord" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" maxlength="40" placeholder="alex_builds">
+                <p class="hint" data-error-for="discord"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-email">Email <span class="opt">optional if you gave a Discord name</span></label>
+              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" maxlength="120" placeholder="alex@example.com">
+              <p class="hint" data-error-for="email"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-package">Package</label>
+              <div class="select">
+                <select id="f-package" name="package">
+                  <option>Not sure yet</option>
+                  <option>Fix (€5)</option>
+                  <option>Command (€10)</option>
+                  <option>Feature (€20)</option>
+                  <option>System (€45)</option>
+                  <option>Advanced (€75)</option>
+                  <option>Network (€100)</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="field">
+              <legend>Server software</legend>
+              <div class="chips" role="radiogroup">
+                <label class="chip"><input type="radio" name="software" value="Paper" checked><span>Paper</span></label>
+                <label class="chip"><input type="radio" name="software" value="Spigot"><span>Spigot</span></label>
+                <label class="chip"><input type="radio" name="software" value="Folia"><span>Folia</span></label>
+                <label class="chip"><input type="radio" name="software" value="Velocity"><span>Velocity</span></label>
+                <label class="chip"><input type="radio" name="software" value="BungeeCord"><span>BungeeCord</span></label>
+              </div>
+            </fieldset>
+
+            <div class="row two">
+              <div class="field">
+                <label for="f-version">Minecraft version</label>
+                <input id="f-version" name="version" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" maxlength="20" placeholder="1.21.4">
+                <p class="hint" data-error-for="version"></p>
+              </div>
+              <div class="field">
+                <label for="f-budget">Budget <span class="opt">optional</span></label>
+                <div class="affix">
+                  <span aria-hidden="true">€</span>
+                  <input id="f-budget" name="budget" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" maxlength="12" placeholder="45">
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-desc">What should the plugin do?</label>
+              <textarea id="f-desc" name="description" rows="5" maxlength="3000" required enterkeyhint="enter"
+                placeholder="For example: an auction house with a GUI. Players can list up to 5 items for 48 hours, the server takes 2.5% tax. Should work with Vault."></textarea>
+              <div class="field-foot">
+                <p class="hint" data-error-for="description"></p>
+                <span class="count mono" id="desc-count" aria-live="polite">0 / 3000</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-deadline">Deadline <span class="opt">optional</span></label>
+              <input id="f-deadline" name="deadline" type="date">
+            </div>
+
+            <!-- spam trap: people never see or fill this field -->
+            <div class="trap" aria-hidden="true">
+              <label for="f-website">Website</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="consent">
+              <input type="checkbox" name="consent" id="f-consent" required>
+              <span>I agree that my details are used to answer this request, as described in the <a href="/privacy">privacy policy</a>.</span>
+            </label>
+            <p class="hint" data-error-for="consent"></p>
+
+            <button class="btn btn-primary btn-block" type="submit" id="submit">
+              <span class="label">Send request</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+            <p class="form-error" id="form-error" role="alert"></p>
+          </form>
+
+          <div class="sent" id="sent" hidden tabindex="-1">
+            <svg class="sent-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="m16 27 7 7 13-15"/></svg>
+            <h3>Request sent</h3>
+            <p>Thanks! We’ll get back to you on Discord or by email with a price and a delivery date.</p>
+            <button class="btn btn-quiet" type="button" id="send-another">Send another request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark" href="/">Pailworks</a>
+        <p class="fine">Custom plugins for Minecraft servers.<br>Paper · Spigot · Folia · Velocity · BungeeCord</p>
+      </div>
+      <nav class="footer-col" aria-label="Pages">
+        <p class="footer-h">Pages</p>
+        <a href="/pricing">Pricing</a>
+        <a href="/process">Process</a>
+        <a href="/faq">FAQ</a>
+        <a href="/request" aria-current="page">Request a plugin</a>
+      </nav>
+      <nav class="footer-col" aria-label="Legal">
+        <p class="footer-h">Legal</p>
+        <a href="/imprint">Imprint</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+      <div class="theme" role="radiogroup" aria-label="Colour theme">
+        <button type="button" role="radio" data-theme-choice="system" aria-checked="true">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5v13a6.5 6.5 0 0 0 0-13z" class="fill"/></svg>System
+        </button>
+        <button type="button" role="radio" data-theme-choice="light" aria-checked="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M4.7 15.3 6 14M14 6l1.3-1.3"/></svg>Light
+        </button>
+        <button type="button" role="radio" data-theme-choice="dark" aria-checked="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 12.2A6.5 6.5 0 0 1 7.8 4a6.5 6.5 0 1 0 8.2 8.2z"/></svg>Dark
+        </button>
+      </div>
+    </div>
+    <div class="container">
+      <p class="fine disclaimer">© <span id="year">2026</span> Pailworks. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    </div>
+  </footer>
+</body>
+</html>
