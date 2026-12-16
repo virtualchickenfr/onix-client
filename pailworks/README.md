@@ -27,16 +27,18 @@ python3 tools/build.py
 
 and commit the generated files too. Python 3.12 or newer, no packages needed.
 
-## Blocks and animation
+## Animation
 
-All block pictures are drawn in code: `tools/build.py` turns the layouts in `_scene()` into isometric SVG
-(no images, no game assets). In a page source, `{{blocks:hero}}`, `{{blocks:cta}}` or `{{blocks:trio}}` places one.
-Blocks stack themselves when they scroll into view; the orange block floats.
+There are no pictures of the game on the site. The only drawn block is the orange one on the loading screen
+(`_mark()` in `tools/build.py`).
 
-- **Loading screen:** shown on the first page of a visit and on reload (a block builds itself, the name and a bar
-  fill in), then the page opens. Later pages in the same visit open straight away.
-- **On the page:** headlines appear word by word, the config in the hero types itself, prices count up,
-  the steps line draws, a ticker runs, the nav has a sliding highlight and cards get a light under the pointer.
+- **Loading screen:** shown on the first page of a visit and on reload (the block builds itself, the name and a bar
+  fill in, under a second), then the page opens. Later pages in the same visit open straight away.
+- **On the page:** headlines appear word by word, the config in the hero types itself, the quote next to it fills
+  in row by row, prices count up, the steps line draws, cards rise in, a ticker runs, the nav has a sliding
+  highlight, cards get a light under the pointer, buttons give way when pressed on touch screens and a slow light
+  drifts over the call to action.
+- Motion only uses `transform` and `opacity` (no blur, no backdrop filter), so it stays at 60 fps on phones.
 - Everything is CSS plus a little JavaScript in `assets/site.js`. Visitors who turn off motion in their system
   settings get the finished page without movement.
 

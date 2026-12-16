@@ -58,7 +58,7 @@
     }, { rootMargin: margin || '0px 0px -8% 0px', threshold: 0.08 });
     o.observe(el);
   }
-  var introDelay = root.classList.contains('play-intro') ? 1300 : 0;
+  var introDelay = root.classList.contains('play-intro') ? 820 : 0;
 
   /* ---------- entrance motion (once per element) ---------- */
   document.querySelectorAll('.reveal').forEach(function (el) {
@@ -78,25 +78,22 @@
   document.querySelectorAll('[data-split]').forEach(function (h) {
     onSeen(h, function () { h.classList.add('is-split'); }, '0px 0px -4% 0px');
   });
-  document.querySelectorAll('.blocks:not(.blocks-loader)').forEach(function (b) {
-    onSeen(b, function () { b.classList.add('is-on'); }, '0px 0px -10% 0px');
-  });
 
   /* ---------- the loading screen removes itself when it is done ---------- */
   var loader = document.querySelector('.loader');
-  if (loader && introDelay) setTimeout(function () { loader.remove(); }, 2000);
+  if (loader && introDelay) setTimeout(function () { loader.remove(); }, 1300);
 
   /* ---------- the example editor types its config line by line ---------- */
   var editor = document.querySelector('.stage .editor');
   if (editor && !reduceMotion) {
-    var at = introDelay + 950;
+    var at = introDelay + 550;
     editor.querySelectorAll('.ln').forEach(function (ln) {
       var n = Math.max(1, ln.textContent.length);
-      var dur = Math.max(140, n * 26);
+      var dur = Math.max(120, n * 18);
       ln.style.setProperty('--n', n);
       ln.style.setProperty('--d', at + 'ms');
       ln.style.setProperty('--dur', dur + 'ms');
-      at += dur + 90;
+      at += dur + 60;
     });
     editor.style.setProperty('--end', (at + 150) + 'ms');
     editor.classList.add('is-typing');
@@ -123,25 +120,17 @@
   if (finePointer) {
     document.querySelectorAll('.tile, .card, .plan, .list-card, .price-chip').forEach(function (el) {
       el.classList.add('spot');
+      var queued = null;
       el.addEventListener('pointermove', function (e) {
-        var r = el.getBoundingClientRect();
-        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        // at most one update per frame, however fast the pointer moves
+        if (!queued) requestAnimationFrame(function () {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', (queued.clientX - r.left) + 'px');
+          el.style.setProperty('--my', (queued.clientY - r.top) + 'px');
+          queued = null;
+        });
+        queued = e;
       });
-    });
-  }
-
-  /* ---------- the hero world leans a little towards the pointer ---------- */
-  var stage = document.querySelector('.stage-frame');
-  if (stage && finePointer && !reduceMotion) {
-    stage.addEventListener('pointermove', function (e) {
-      var r = stage.getBoundingClientRect();
-      stage.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
-      stage.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
-    });
-    stage.addEventListener('pointerleave', function () {
-      stage.style.setProperty('--px', 0);
-      stage.style.setProperty('--py', 0);
     });
   }
 

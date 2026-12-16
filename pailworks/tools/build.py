@@ -70,7 +70,7 @@ def icon(name):
 ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>'
 
 
-# ---------- isometric blocks, drawn as SVG (no images) ----------
+# ---------- the orange block of the loading screen, drawn as SVG ----------
 # A block sits at grid (x, y, z), z is up. Visible faces: top, left (+y side), right (+x side).
 ISO_W, ISO_H, ISO_D = 28, 16, 32
 
@@ -81,18 +81,6 @@ def _n(v):
 
 def _pt(p):
     return f'{_n(p[0])},{_n(p[1])}'
-
-
-_FILLS = {
-    't': 'fill:var(--ft);stroke:var(--ft)', 'l': 'fill:var(--fl);stroke:var(--fl)', 'r': 'fill:var(--fr);stroke:var(--fr)',
-    'dk': 'fill:rgba(0,0,0,.09)', 'lt': 'fill:rgba(255,255,255,.1)', 'rim-l': 'fill:#739541', 'rim-r': 'fill:#5d7d33',
-}
-
-
-def _inline(svg):
-    for cls, style in _FILLS.items():
-        svg = svg.replace(f'class="{cls}"', f'style="{style}"')
-    return svg.replace('<polygon ', '<polygon stroke-width=".7" stroke-linejoin="round" ')
 
 
 def _cube(x, y, z, mat, rng):
@@ -140,77 +128,12 @@ def _cube(x, y, z, mat, rng):
     return ''.join(out), [t0, t1, t2, t3, down(t1), down(t2), down(t3)]
 
 
-def _scene(name):
-    c = []
-    if name in ('hero', 'cta'):
-        big = name == 'hero'
-        nx, ny = (5, 4) if big else (4, 3)
-        for x in range(nx):
-            for y in range(ny):
-                c.append((x, y, 0, 'stone' if (x, y) in ((nx - 1, 0),) else 'grass'))
-                if x == nx - 1 or y == ny - 1:
-                    c.append((x, y, -1, 'dirt'))
-        fx, fy = nx - 1, ny - 1
-        for x, y in [(fx, 1), (fx, 2), (fx, fy), (1, fy), (2, fy), (fx - 1, fy)]:
-            if x < nx and y < ny:
-                c.append((x, y, -2, 'stone'))
-        for x, y in [(fx, fy), (fx - 1, fy), (fx, fy - 1)]:
-            c.append((x, y, -3, 'stone'))
-        # a tree
-        for z in (1, 2, 3):
-            c.append((1, 1, z, 'log'))
-        for x in range(3):
-            for y in range(3):
-                if (x, y) != (0, 0):
-                    c.append((x, y, 4, 'leaf'))
-        for x, y in [(1, 1), (0, 1), (1, 0), (2, 1), (1, 2)]:
-            c.append((x, y, 5, 'leaf'))
-        # a small build in the corner
-        if big:
-            c += [(fx, fy, 1, 'plank'), (fx - 1, fy, 1, 'plank'), (fx, fy - 1, 1, 'stone'), (fx, fy, 2, 'plank')]
-        else:
-            c += [(fx, fy, 1, 'plank'), (fx, fy - 1, 1, 'stone')]
-        pail = (fx, 0.6, 2.6) if big else (fx, 0.4, 2.4)
-    elif name == 'trio':
-        c = [(0, 0, 0, 'grass'), (3.0, -2.6, 0.2, 'stone')]
-        pail = (1.6, -1.0, 1.0)
-    else:  # one block, for the loader
-        c = []
-        pail = (0, 0, 0)
-
-    rng = random.Random(7 if name == 'hero' else 11)
-    build_order = {id(b): i for i, b in enumerate(sorted(c, key=lambda b: (b[2], b[0] + b[1])))}
-    parts, pts = [], []
-    # each block is drawn a few times at the origin and then reused: one texture variant per <use>
-    defs = []
-    if c:
-        for kind, count in ((('c', 1), ('g', 1)) if name == 'trio' else (('c', 3), ('g', 2))):
-            for v in range(count):
-                svg, _ = _cube(0, 0, 0, 'grass' if kind == 'g' else 'other', rng)
-                defs.append(f'<g id="{name}-{kind}{v}">{_inline(svg)}</g>')
-    for b in sorted(c, key=lambda b: (b[0] + b[1] + b[2], b[2])):
-        _, p = _cube(*b, rng)
-        pts += p
-        o = build_order[id(b)]
-        kind, count = ('g', 2) if b[3] == 'grass' else ('c', 3)
-        if name == 'trio':
-            count = 1
-        ux, uy = (b[0] - b[1]) * ISO_W, (b[0] + b[1]) * ISO_H - b[2] * ISO_D
-        use = f'<use href="#{name}-{kind}{rng.randrange(count)}" x="{_n(ux)}" y="{_n(uy)}"/>'
-        parts.append(f'<g class="b m-{b[3]}" style="--o:{o}">{use}</g>')
-    svg, p = _cube(*pail, 'pail', rng)
-    pts += p
-    # the floating orange block: our "plugin", with a few sparks rising from it
-    cx = (pail[0] - pail[1]) * ISO_W
-    cy = (pail[0] + pail[1]) * ISO_H - pail[2] * ISO_D
-    sparks = ''.join(
-        f'<rect class="spark" x="{cx + dx:.1f}" y="{cy + 6:.1f}" width="4" height="4" style="--s:{k}"/>'
-        for k, dx in enumerate((-14, 6, -4, 16)))
-    parts.append(f'<g class="b pail" style="--o:{len(c)}"><g class="bob">{svg}</g>{sparks if name != "loader" else ""}</g>')
+def _mark():
+    """The orange Pailworks block, used only on the loading screen."""
+    svg, pts = _cube(0, 0, 0, 'pail', random.Random(11))
     xs, ys = [q[0] for q in pts], [q[1] for q in pts]
-    pad = 24 if name != 'loader' else 2
-    vb = f'{min(xs) - pad:.0f} {min(ys) - pad - (14 if name != "loader" else 0):.0f} {max(xs) - min(xs) + 2 * pad:.0f} {max(ys) - min(ys) + 2 * pad:.0f}'
-    return f'<svg class="blocks blocks-{name}" viewBox="{vb}" aria-hidden="true">{f'<defs>{"".join(defs)}</defs>' if defs else ''}{"".join(parts)}</svg>'
+    vb = f'{min(xs) - 2:.0f} {min(ys) - 2:.0f} {max(xs) - min(xs) + 4:.0f} {max(ys) - min(ys) + 4:.0f}'
+    return f'<svg class="blocks blocks-loader" viewBox="{vb}" aria-hidden="true"><g class="b pail"><g class="bob">{svg}</g></g></svg>'
 
 
 def loader():
@@ -219,7 +142,7 @@ def loader():
     return f'''
   <div class="loader" aria-hidden="true">
     <div class="loader-inner">
-      {_scene('loader')}
+      {_mark()}
       <p class="loader-word">{letters}</p>
       <div class="loader-bar">{bar}</div>
     </div>
@@ -332,7 +255,6 @@ def build(name, src):
         description=html.escape(m['description'], quote=True),
         robots='\n  <meta name="robots" content="noindex">' if m.get('noindex') else '',
     )
-    body = re.sub(r'\{\{blocks:(\w+)\}\}', lambda mm: _scene(mm.group(1)), body)
     page += loader() + nav(current) + '\n  <main id="main"' + (' class="' + m['main'] + '"' if m.get('main') else '') + '>\n' + body.rstrip() + '\n  </main>\n' + footer(current)
     (ROOT / f'{name}.html').write_text(page)
     print('built', f'{name}.html')

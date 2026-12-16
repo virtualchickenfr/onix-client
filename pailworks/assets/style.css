@@ -43,12 +43,6 @@
   --pad: 8px;
   --r-md: calc(var(--r-lg) - var(--pad));  /* concentric: inner radius = outer − padding */
   --r-sm: 10px;
-  --sky-top: #e8cdad;
-  --sky-low: #f6ede1;
-  --sun: #f7c98a;
-  --sun-glow: rgba(244, 160, 96, 0.38);
-  --cloud: rgba(255, 255, 255, 0.72);
-  --stars: 0;
 }
 
 /* dark: follows the system unless the visitor picked Light or Dark in the footer */
@@ -72,12 +66,6 @@
     --btn-ink: #121110;
     --shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.6);
     --shadow-lift: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.75);
-    --sky-top: #15131d;
-    --sky-low: #231c17;
-    --sun: #ebe6d8;
-    --sun-glow: rgba(235, 230, 216, 0.12);
-    --cloud: rgba(255, 255, 255, 0.05);
-    --stars: 1;
   }
 }
 :root[data-theme='dark'] {
@@ -99,12 +87,6 @@
   --btn-ink: #121110;
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.6);
   --shadow-lift: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.75);
-  --sky-top: #15131d;
-  --sky-low: #231c17;
-  --sun: #ebe6d8;
-  --sun-glow: rgba(235, 230, 216, 0.12);
-  --cloud: rgba(255, 255, 255, 0.05);
-  --stars: 1;
 }
 
 /* while the theme changes, nothing animates: the switch is instant, not a slow cross-fade */
@@ -159,7 +141,7 @@ p { margin: 0; text-wrap: pretty; }
 .mono { font-family: var(--mono); font-size: 0.92em; letter-spacing: -0.01em; }
 .muted { color: var(--ink-3); }
 
-.container { width: min(1160px, 100% - 48px); margin-inline: auto; }
+.container { width: min(1160px, 100% - 48px - env(safe-area-inset-left) - env(safe-area-inset-right)); margin-inline: auto; }
 @media (max-width: 560px) { .container { width: calc(100% - 32px); } }
 
 .skip {
@@ -220,9 +202,7 @@ p { margin: 0; text-wrap: pretty; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in oklab, var(--paper) 78%, transparent);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
-  backdrop-filter: saturate(1.4) blur(14px);
+  background: color-mix(in oklab, var(--paper) 96%, transparent);
   border-bottom: 1px solid transparent;
   transition: border-color var(--t) ease;
 }
@@ -331,132 +311,56 @@ p { margin: 0; text-wrap: pretty; }
 .platforms li + li::before { content: '·'; margin: 0 10px; color: var(--line-2); }
 
 /* headline words rise in one after another, once the headline is on screen */
-.js [data-split] .w { display: inline-block; opacity: 0; transform: translateY(0.35em); filter: blur(6px); }
-.js [data-split].is-split .w { animation: word 900ms var(--ease-out) forwards; animation-delay: calc(var(--intro, 0ms) + 120ms + var(--w) * 55ms); }
-@keyframes word { to { opacity: 1; transform: none; filter: blur(0); } }
+.js [data-split] .w { display: inline-block; opacity: 0; transform: translateY(0.35em); }
+.js [data-split].is-split .w { animation: word 700ms var(--ease-out) forwards; animation-delay: calc(var(--intro, 0ms) + 60ms + var(--w) * 40ms); }
+@keyframes word { to { opacity: 1; transform: none; } }
 
-/* ---------- the stage: a small block world, drawn in SVG and CSS (no images) ---------- */
-.stage { position: relative; margin: 0; }
-.stage-frame {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 28px;
-  min-height: clamp(420px, 44vw, 600px);
-  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-low) 80%);
-  box-shadow: 0 0 0 1px var(--line), 0 40px 80px -40px rgba(27, 26, 23, 0.45);
+/* ---------- the stage: the example config next to the quote it would get ---------- */
+.stage { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.55fr); gap: 20px; align-items: stretch; }
+@media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
+.js .stage .editor { animation: rise 800ms calc(var(--intro, 0ms) + 250ms) var(--ease-out) both; }
+.js .stage .quote { animation: rise 800ms calc(var(--intro, 0ms) + 380ms) var(--ease-out) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.stage .editor { display: flex; flex-direction: column; }
+.stage .code { flex: 1; }
+@media (max-width: 480px) { .stage .code { font-size: 11.5px; } .stage .ln { padding-right: 14px; } .stage .editor-tag { display: none; } }
+/* on tablets the quote card lays out side by side, so it isn't a long narrow list */
+@media (min-width: 600px) and (max-width: 900px) {
+  .stage .quote { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .stage .quote-label, .stage .quote-title { grid-column: 1 / -1; }
+  .stage .quote-list { margin: 20px 0 0; padding: 10px 0 0; align-content: start; }
 }
-.stage-frame::after {
-  /* a faint grain on top, like the rest of the page */
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
-}
-.js .stage-frame { animation: open 1300ms calc(var(--intro, 0ms) + 100ms) var(--ease-out) both; }
-@keyframes open { from { clip-path: inset(6% 4% round 28px); transform: scale(1.015); opacity: 0; } to { clip-path: inset(0 round 28px); transform: none; opacity: 1; } }
-
-/* sky: a square sun (or moon at night), drifting blocky clouds, twinkling stars in dark mode */
-.sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.sun {
-  position: absolute;
-  top: 15%;
-  left: 60%;
-  width: 54px;
-  height: 54px;
-  background: var(--sun);
-  box-shadow: 0 0 0 9px color-mix(in oklab, var(--sun) 30%, transparent), 0 0 110px 46px var(--sun-glow);
-  translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 6px);
-  transition: translate 900ms var(--ease-out);
-}
-.js .sun { animation: sunrise 2400ms calc(var(--intro, 0ms) + 200ms) var(--ease-out) both, glow 6s ease-in-out 3s infinite; }
-@keyframes sunrise { from { transform: translateY(70px); opacity: 0; } }
-@keyframes glow { 50% { box-shadow: 0 0 0 12px color-mix(in oklab, var(--sun) 22%, transparent), 0 0 130px 56px var(--sun-glow); } }
-.cloud { position: absolute; left: -20%; width: 120px; height: 18px; background: var(--cloud); animation: cloud 80s linear infinite; }
-.cloud::before, .cloud::after { content: ''; position: absolute; background: inherit; }
-.cloud::before { left: 22px; top: -14px; width: 56px; height: 14px; }
-.cloud::after { left: 74px; top: 8px; width: 64px; height: 12px; }
-.cloud.c1 { top: 12%; animation-delay: -12s; }
-.cloud.c2 { top: 30%; width: 90px; animation-duration: 110s; animation-delay: -64s; }
-.cloud.c3 { top: 6%; width: 150px; animation-duration: 140s; animation-delay: -100s; opacity: 0.7; }
-@keyframes cloud { from { left: -20%; } to { left: 110%; } }
-.stars {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 2px;
-  height: 2px;
-  opacity: var(--stars);
-  color: rgba(255, 255, 255, 0.75);
-  box-shadow: 60px 40px, 140px 110px, 220px 30px, 310px 80px, 380px 150px, 470px 50px, 560px 120px, 640px 20px, 730px 90px, 820px 40px, 900px 130px, 990px 70px, 1070px 30px, 1150px 110px, 260px 190px, 700px 200px, 1000px 210px, 90px 230px;
-  animation: twinkle 3.2s steps(2) infinite;
-}
-@keyframes twinkle { 50% { opacity: calc(var(--stars) * 0.45); } }
-
-/* the island of blocks */
-.stage .island {
-  position: absolute;
-  z-index: 1;
-  left: 9%;
-  top: 7%;
-  bottom: 6%;
+/* the quote fills in row by row, once the code is written */
+.js .quote-terms div, .js .quote-list li { animation: row-in 500ms var(--ease-out) both; animation-delay: calc(var(--intro, 0ms) + 700ms + var(--r, 0) * 90ms); }
+@keyframes row-in { from { opacity: 0; transform: translateX(-10px); } }
+.quote-list li::before { animation: pop 420ms var(--ease-out) both; animation-delay: calc(var(--intro, 0ms) + 900ms + var(--r, 0) * 90ms); }
+@keyframes pop { from { transform: scale(0) rotate(45deg); } }
+.quote {
   display: flex;
-  justify-content: center;
-  translate: calc(var(--px, 0) * -16px) calc(var(--py, 0) * -9px);
-  transition: translate 700ms var(--ease-out);
+  flex-direction: column;
+  padding: 26px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
 }
+.quote-label { font: 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.quote-title { margin-top: 6px; font: 400 30px/1.1 var(--serif); color: var(--ink); }
+.quote-terms { margin: 20px 0 0; display: grid; }
+.quote-terms div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.quote-terms dt { color: var(--ink-3); }
+.quote-terms dd { margin: 0; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.quote-list { margin: auto 0 0; padding: 18px 0 0; list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.quote-list li { display: flex; align-items: center; gap: 10px; }
+.quote-list li::before { content: ''; width: 8px; height: 8px; background: var(--accent); flex: none; }
+
+/* the orange block of the loading screen */
 .blocks { display: block; width: 100%; height: auto; overflow: visible; }
 .blocks .t, .blocks .l, .blocks .r { stroke-width: 0.7; stroke-linejoin: round; }
 .blocks .t { fill: var(--ft); stroke: var(--ft); }
 .blocks .l { fill: var(--fl); stroke: var(--fl); }
 .blocks .r { fill: var(--fr); stroke: var(--fr); }
-.blocks .dk { fill: rgba(0, 0, 0, 0.09); }
-.blocks .lt { fill: rgba(255, 255, 255, 0.1); }
-.blocks .rim-l { fill: #739541; }
-.blocks .rim-r { fill: #5d7d33; }
-.m-grass { --ft: #86a957; --fl: #8b6643; --fr: #73532f; }
-.m-dirt { --ft: #93704a; --fl: #85623f; --fr: #6e4f31; }
-.m-stone { --ft: #aaa69e; --fl: #94908a; --fr: #7b7873; }
-.m-log { --ft: #c49d66; --fl: #7c5634; --fr: #654529; }
-.m-leaf { --ft: #64953f; --fl: #527f34; --fr: #436b2b; }
-.m-plank { --ft: #cda36c; --fl: #b48c58; --fr: #987447; }
 .pail .bob { --ft: #f39563; --fl: #d65a26; --fr: #b0451a; }
-.pail { filter: drop-shadow(0 0 16px rgba(240, 120, 60, 0.5)); }
-:root[data-theme='dark'] .blocks { filter: brightness(0.86) saturate(0.95); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .blocks { filter: brightness(0.86) saturate(0.95); } }
-
-/* blocks are placed one after another, bottom to top; the orange one drops in last */
-.js .blocks:not(.blocks-loader) .b { opacity: 0; }
-.js .blocks.is-on .b { animation: place 560ms var(--ease-out) both; animation-delay: calc(var(--intro, 0ms) + 150ms + var(--o) * 26ms); }
-.js .blocks.is-on .pail { animation-name: drop; animation-duration: 800ms; }
-@keyframes place { 0% { opacity: 0; transform: translateY(-34px); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
-@keyframes drop { 0% { opacity: 0; transform: translateY(-90px); } 65% { opacity: 1; transform: translateY(5px); } 100% { opacity: 1; transform: none; } }
-.blocks .bob { animation: bob 3.6s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(-8px); } }
-.blocks .spark { fill: #ffb47e; opacity: 0; animation: spark 2.6s steps(9) infinite; animation-delay: calc(var(--s) * 0.65s + 2s); }
-@keyframes spark { 0% { opacity: 0; transform: translateY(0); } 12% { opacity: 1; } 100% { opacity: 0; transform: translateY(-54px); } }
-/* point at a block and it lifts, like picking it up */
-@media (hover: hover) and (pointer: fine) {
-  .island .b, .cta-art .b { transition: translate 220ms var(--ease-out); }
-  .island .b:hover, .cta-art .b:hover { translate: 0 -6px; }
-}
-
-/* the editor sits over the bottom right corner of the stage */
-.stage .island .blocks { height: 100%; width: auto; max-width: 100%; overflow: visible; }
-.stage .editor { position: absolute; right: clamp(16px, 3vw, 40px); bottom: -64px; width: min(440px, 46%); z-index: 3; }
-.js .stage .editor { animation: rise 900ms calc(var(--intro, 0ms) + 500ms) var(--ease-out) both; }
-@keyframes rise { from { opacity: 0; transform: translateY(30px); } }
-.stage .editor-foot .mono { display: none; }
-@media (max-width: 900px) {
-  .stage-frame { min-height: 380px; }
-  .stage .island { left: 0; right: 0; top: 6%; bottom: 17%; }
-  .sun { left: auto; right: 12%; top: 10%; width: 40px; height: 40px; }
-  .stage .editor { position: relative; right: auto; bottom: auto; width: auto; margin: -56px 12px 0; }
-}
 
 /* the example editor */
 .editor {
@@ -904,7 +808,7 @@ select { padding-right: 40px; cursor: pointer; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
   .js .reveal { opacity: 1; transform: none; }
-  .js [data-split] .w { opacity: 1; transform: none; filter: none; }
+  .js [data-split] .w { opacity: 1; transform: none; }
   #submit .spinner { animation: spin 700ms linear infinite !important; animation-duration: 700ms !important; animation-iteration-count: infinite !important; }
 }
 
@@ -977,7 +881,7 @@ select { padding-right: 40px; cursor: pointer; }
 
 /* ---------- call to action ---------- */
 .cta-band { padding: 0 0 clamp(72px, 10vw, 128px); }
-.cta-copy { position: relative; z-index: 2; padding: clamp(28px, 5vw, 56px); color: #fbf7f0; max-width: 640px; }
+.cta-copy { position: relative; z-index: 2; padding: clamp(32px, 6vw, 72px); color: #fbf7f0; max-width: 720px; }
 .cta-copy h2 { color: #fffaf2; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25); }
 .cta-copy h2 em { color: #ffb48a; }
 .cta-copy p { color: rgba(255, 250, 242, 0.85); margin-top: 14px; font-size: 17px; max-width: 30em; }
@@ -1079,27 +983,27 @@ html.play-intro .loader {
   inset: 0;
   z-index: 300;
   background: var(--paper);
-  animation: loader-out 640ms var(--ease-in-out) 1150ms forwards;
+  animation: loader-out 520ms var(--ease-in-out) 720ms forwards;
 }
 @keyframes loader-out { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; pointer-events: none; } }
-.loader-inner { display: grid; justify-items: center; gap: 22px; animation: loader-lift 520ms var(--ease-in-out) 1120ms forwards; }
+.loader-inner { display: grid; justify-items: center; gap: 22px; animation: loader-lift 420ms var(--ease-in-out) 680ms forwards; }
 @keyframes loader-lift { to { opacity: 0; transform: translateY(-28px); } }
 .blocks-loader { width: 72px; overflow: visible; }
-.blocks-loader .dk, .blocks-loader .lt, .blocks-loader .spark { display: none; }
+.blocks-loader .dk, .blocks-loader .lt { display: none; }
 .blocks-loader .bob { animation: none; }
-.blocks-loader .t { animation: face-t 420ms var(--ease-out) 60ms both; }
-.blocks-loader .l { animation: face-l 420ms var(--ease-out) 190ms both; }
-.blocks-loader .r { animation: face-r 420ms var(--ease-out) 320ms both; }
+.blocks-loader .t { animation: face-t 340ms var(--ease-out) 20ms both; }
+.blocks-loader .l { animation: face-l 340ms var(--ease-out) 110ms both; }
+.blocks-loader .r { animation: face-r 340ms var(--ease-out) 200ms both; }
 @keyframes face-t { from { opacity: 0; transform: translateY(-18px); } }
 @keyframes face-l { from { opacity: 0; transform: translate(-14px, 8px); } }
 @keyframes face-r { from { opacity: 0; transform: translate(14px, 8px); } }
 .loader-word { display: flex; overflow: hidden; padding: 0 2px 4px; font: 400 46px/1.05 var(--serif); letter-spacing: -0.02em; color: var(--ink); }
-.loader-word span { display: inline-block; animation: letter 620ms var(--ease-out) both; animation-delay: calc(220ms + var(--k) * 38ms); }
+.loader-word span { display: inline-block; animation: letter 480ms var(--ease-out) both; animation-delay: calc(120ms + var(--k) * 28ms); }
 @keyframes letter { from { opacity: 0; transform: translateY(105%); } }
 .loader-bar { display: flex; gap: 5px; }
-.loader-bar i { width: 10px; height: 10px; background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2); animation: fill-block 1ms steps(1) forwards; animation-delay: calc(320ms + var(--k) * 90ms); }
+.loader-bar i { width: 10px; height: 10px; background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-2); animation: fill-block 1ms steps(1) forwards; animation-delay: calc(140ms + var(--k) * 60ms); }
 @keyframes fill-block { to { background: var(--accent); box-shadow: none; } }
-html.play-intro .hero, html.play-intro .page-head, html.play-intro .request-head { --intro: 1300ms; }
+html.play-intro .hero, html.play-intro .page-head, html.play-intro .request-head { --intro: 820ms; }
 
 /* ---------- the editor types its config, then the build turns green ---------- */
 .editor.is-typing .ln { width: max-content; clip-path: inset(0 100% 0 0); animation: type var(--dur) steps(var(--n)) forwards; animation-delay: var(--d); }
@@ -1133,39 +1037,14 @@ html.play-intro .hero, html.play-intro .page-head, html.play-intro .request-head
 @keyframes ticker { to { transform: translateX(-50%); } }
 @media (hover: hover) { .ticker:hover .ticker-track { animation-play-state: paused; } }
 
-/* ---------- call to action: a dusk sky with its own little island ---------- */
+/* ---------- call to action ---------- */
 .cta-panel {
   position: relative;
   overflow: hidden;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  align-items: center;
-  min-height: clamp(360px, 38vw, 460px);
   border-radius: 28px;
-  background: linear-gradient(180deg, #1c1826 0%, #2b1f1a 62%, #3b2417 100%);
+  background: linear-gradient(160deg, #1f1b24 0%, #2b1f1a 60%, #3b2417 100%);
   box-shadow: 0 0 0 1px var(--line), 0 40px 80px -40px rgba(27, 26, 23, 0.5);
 }
-.cta-panel .sky { --stars: 1; --sun: #f08a52; --sun-glow: rgba(240, 120, 60, 0.35); --cloud: rgba(255, 255, 255, 0.05); }
-.cta-panel .sun { top: auto; bottom: 22%; left: auto; right: 22%; width: 64px; height: 64px; }
-.cta-panel .cta-copy { grid-column: 1; grid-row: 1; z-index: 1; }
-.cta-art { grid-column: 2; grid-row: 1; z-index: 1; padding: 32px clamp(20px, 4vw, 56px) 32px 0; }
-.cta-art .blocks { max-width: 290px; max-height: 420px; margin-inline: auto; }
-@media (max-width: 760px) {
-  .cta-panel { grid-template-columns: 1fr; }
-  .cta-art { grid-row: 1; grid-column: 1; padding: 36px 40px 0; }
-  .cta-art .blocks { max-width: 190px; max-height: 300px; }
-  .cta-panel .cta-copy { grid-row: 2; padding-top: 8px; }
-  .cta-panel .sun { right: 12%; bottom: auto; top: 12%; width: 40px; height: 40px; }
-}
-
-/* ---------- floating blocks in the sub-page headers ---------- */
-.page-head .container { position: relative; }
-.head-art { position: absolute; right: 0; top: 50%; width: clamp(170px, 17vw, 230px); translate: 0 -50%; pointer-events: none; }
-.js .head-art .blocks.is-on .b { animation: place 560ms var(--ease-out) both, float 5s ease-in-out infinite; animation-delay: calc(var(--intro, 0ms) + 200ms + var(--o) * 120ms), calc(var(--o) * -1.6s); }
-.js .head-art .blocks.is-on .pail { animation-name: drop, float; animation-duration: 800ms, 5s; }
-@keyframes float { 50% { translate: 0 -9px; } }
-@media (max-width: 1000px) { .head-art { display: none; } }
 
 /* ---------- the steps line draws itself, then the markers pop in ---------- */
 .steps.draw { position: relative; border-top: 0; }
@@ -1205,9 +1084,46 @@ html.play-intro .hero, html.play-intro .page-head, html.play-intro .request-head
 .btn-light::after { background: linear-gradient(105deg, transparent 30%, rgba(210, 82, 31, 0.14) 50%, transparent 70%); }
 
 @media (prefers-reduced-motion: reduce) {
-  .js [data-split] .w, .js .blocks:not(.blocks-loader) .b, .js .flow .flow-num { opacity: 1; transform: none; filter: none; animation: none !important; }
+  .js [data-split] .w, .js .flow .flow-num { opacity: 1; transform: none; animation: none !important; }
   .js .steps.draw::before, .js .steps.draw li::before { transform: none; }
-  .ticker-track, .cloud, .stars, .blocks .bob, .blocks .spark, .sun { animation: none !important; }
-  .blocks .spark { display: none; }
-  .js .stage-frame, .js .stage .editor { animation: none; }
+  .ticker-track { animation: none !important; }
+  .js .stage .editor, .js .stage .quote { animation: none; }
+}
+
+/* ---------- more motion, all of it on transform and opacity so it stays smooth on phones ---------- */
+/* the eyebrow's small square pops in before its text */
+.eyebrow { display: flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ''; width: 7px; height: 7px; background: var(--accent); flex: none; }
+.js .reveal .eyebrow::before, .js .eyebrow.reveal::before { transform: scale(0) rotate(45deg); transition: transform 500ms var(--ease-out) 200ms; }
+.js .is-in .eyebrow::before, .js .eyebrow.is-in::before, .js .seen .eyebrow::before, .js .eyebrow.seen::before { transform: none; }
+/* cards rise with a touch of scale */
+.js .card.reveal, .js .tile.reveal, .js .plan.reveal, .js .price-chip.reveal { transform: translateY(18px) scale(0.98); }
+.js .card.reveal.is-in, .js .tile.reveal.is-in, .js .plan.reveal.is-in, .js .price-chip.reveal.is-in { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .card { transition: transform var(--t) var(--ease-out), box-shadow var(--t) var(--ease-out); }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+  .card:hover .icon { transform: rotate(-8deg) scale(1.08); }
+  .card .icon { transition: transform 300ms var(--ease-out); }
+}
+/* a press you can feel on touch screens */
+.btn:active, .price-chip:active, .menu a:active { transform: scale(0.97); transition-duration: 80ms; }
+.card:active, .tile:active, .plan:active { transform: scale(0.99); transition: transform 80ms ease; }
+/* a slow light drifts across the call-to-action panel */
+.cta-panel::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: 0;
+  width: 60%;
+  height: 200%;
+  background: radial-gradient(closest-side, rgba(240, 130, 70, 0.22), transparent);
+  animation: drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+  will-change: transform;
+}
+@keyframes drift { from { transform: translateX(-30%); } to { transform: translateX(150%); } }
+@media (prefers-reduced-motion: reduce) {
+  .cta-panel::before { animation: none; }
+  .js .quote-terms div, .js .quote-list li, .quote-list li::before { animation: none; }
+  .js .reveal .eyebrow::before, .js .eyebrow.reveal::before { transform: none; }
 }
