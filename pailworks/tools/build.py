@@ -7,6 +7,7 @@ The finished pages are written to the site folder (index.html, pricing.html, ...
 """
 import html
 import pathlib
+import random
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -68,6 +69,131 @@ def icon(name):
 
 ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>'
 
+
+# ---------- isometric blocks, drawn as SVG (no images) ----------
+# A block sits at grid (x, y, z), z is up. Visible faces: top, left (+y side), right (+x side).
+ISO_W, ISO_H, ISO_D = 28, 16, 32
+
+
+def _pt(p):
+    return f'{p[0]:.1f},{p[1]:.1f}'
+
+
+def _cube(x, y, z, mat, rng):
+    px = (x - y) * ISO_W
+    py = (x + y) * ISO_H - z * ISO_D
+    t0, t1, t2, t3 = (px, py), (px + ISO_W, py + ISO_H), (px, py + 2 * ISO_H), (px - ISO_W, py + ISO_H)
+    down = lambda p: (p[0], p[1] + ISO_D)
+    faces = {
+        't': [t0, t1, t2, t3],
+        'l': [t3, t2, down(t2), down(t3)],
+        'r': [t2, t1, down(t1), down(t2)],
+    }
+    out = []
+    for f, pts in faces.items():
+        out.append(f'<polygon class="{f}" points="{" ".join(_pt(p) for p in pts)}"/>')
+
+    # a few darker and lighter texels per face, so a face reads like a block texture
+    def cell(origin, du, dv, i, j, n=4):
+        a = lambda u, v: (origin[0] + du[0] * u + dv[0] * v, origin[1] + du[1] * u + dv[1] * v)
+        return [a(i / n, j / n), a((i + 1) / n, j / n), a((i + 1) / n, (j + 1) / n), a(i / n, (j + 1) / n)]
+    spans = {
+        't': (t0, (ISO_W, ISO_H), (-ISO_W, ISO_H)),
+        'l': (t3, (ISO_W, ISO_H), (0, ISO_D)),
+        'r': (t2, (ISO_W, -ISO_H), (0, ISO_D)),
+    }
+    for f, (o, du, dv) in spans.items():
+        if mat == 'grass' and f != 't':
+            # the green rim on the sides of a grass block
+            for i in range(4):
+                h = 1 if rng.random() < 0.5 else 0
+                out.append(f'<polygon class="rim-{f}" points="{" ".join(_pt(p) for p in cell(o, du, dv, i, h))}"/>')
+                if h:
+                    out.append(f'<polygon class="rim-{f}" points="{" ".join(_pt(p) for p in cell(o, du, dv, i, 0))}"/>')
+        cells = [(i, j) for i in range(4) for j in range(4)]
+        rng.shuffle(cells)
+        for k, (i, j) in enumerate(cells[:5]):
+            if mat == 'grass' and f != 't' and j < 2:
+                continue
+            cls = 'dk' if k < 3 else 'lt'
+            out.append(f'<polygon class="{cls}" points="{" ".join(_pt(p) for p in cell(o, du, dv, i, j))}"/>')
+    return ''.join(out), [t0, t1, t2, t3, down(t1), down(t2), down(t3)]
+
+
+def _scene(name):
+    c = []
+    if name in ('hero', 'cta'):
+        big = name == 'hero'
+        nx, ny = (5, 4) if big else (4, 3)
+        for x in range(nx):
+            for y in range(ny):
+                c.append((x, y, 0, 'stone' if (x, y) in ((nx - 1, 0),) else 'grass'))
+                if x == nx - 1 or y == ny - 1:
+                    c.append((x, y, -1, 'dirt'))
+        fx, fy = nx - 1, ny - 1
+        for x, y in [(fx, 1), (fx, 2), (fx, fy), (1, fy), (2, fy), (fx - 1, fy)]:
+            if x < nx and y < ny:
+                c.append((x, y, -2, 'stone'))
+        for x, y in [(fx, fy), (fx - 1, fy), (fx, fy - 1)]:
+            c.append((x, y, -3, 'stone'))
+        # a tree
+        for z in (1, 2, 3):
+            c.append((1, 1, z, 'log'))
+        for x in range(3):
+            for y in range(3):
+                if (x, y) != (0, 0):
+                    c.append((x, y, 4, 'leaf'))
+        for x, y in [(1, 1), (0, 1), (1, 0), (2, 1), (1, 2)]:
+            c.append((x, y, 5, 'leaf'))
+        # a small build in the corner
+        if big:
+            c += [(fx, fy, 1, 'plank'), (fx - 1, fy, 1, 'plank'), (fx, fy - 1, 1, 'stone'), (fx, fy, 2, 'plank')]
+        else:
+            c += [(fx, fy, 1, 'plank'), (fx, fy - 1, 1, 'stone')]
+        pail = (fx, 0.6, 2.6) if big else (fx, 0.4, 2.4)
+    elif name == 'trio':
+        c = [(0, 0, 0, 'grass'), (3.0, -2.6, 0.2, 'stone')]
+        pail = (1.6, -1.0, 1.0)
+    else:  # one block, for the loader
+        c = []
+        pail = (0, 0, 0)
+
+    rng = random.Random(7 if name == 'hero' else 11)
+    build_order = {id(b): i for i, b in enumerate(sorted(c, key=lambda b: (b[2], b[0] + b[1])))}
+    parts, pts = [], []
+    for b in sorted(c, key=lambda b: (b[0] + b[1] + b[2], b[2])):
+        svg, p = _cube(*b, rng)
+        pts += p
+        o = build_order[id(b)]
+        parts.append(f'<g class="b m-{b[3]}" style="--o:{o}">{svg}</g>')
+    svg, p = _cube(*pail, 'pail', rng)
+    pts += p
+    # the floating orange block: our "plugin", with a few sparks rising from it
+    cx = (pail[0] - pail[1]) * ISO_W
+    cy = (pail[0] + pail[1]) * ISO_H - pail[2] * ISO_D
+    sparks = ''.join(
+        f'<rect class="spark" x="{cx + dx:.1f}" y="{cy + 6:.1f}" width="4" height="4" style="--s:{k}"/>'
+        for k, dx in enumerate((-14, 6, -4, 16)))
+    parts.append(f'<g class="b pail" style="--o:{len(c)}"><g class="bob">{svg}</g>{sparks if name != "loader" else ""}</g>')
+    xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+    pad = 24 if name != 'loader' else 2
+    vb = f'{min(xs) - pad:.0f} {min(ys) - pad - (14 if name != "loader" else 0):.0f} {max(xs) - min(xs) + 2 * pad:.0f} {max(ys) - min(ys) + 2 * pad:.0f}'
+    return f'<svg class="blocks blocks-{name}" viewBox="{vb}" aria-hidden="true">{"".join(parts)}</svg>'
+
+
+def loader():
+    letters = ''.join(f'<span style="--k:{k}">{ch}</span>' for k, ch in enumerate('Pailworks'))
+    bar = ''.join(f'<i style="--k:{k}"></i>' for k in range(8))
+    return f'''
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      {_scene('loader')}
+      <p class="loader-word">{letters}</p>
+      <div class="loader-bar">{bar}</div>
+    </div>
+  </div>
+'''
+
 HEAD = '''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -83,9 +209,9 @@ HEAD = '''<!DOCTYPE html>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <script>(function () {{ document.documentElement.classList.add('js'); try {{ var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; }} catch (e) {{}} }})();</script>
+  <script>(function () {{ var d = document.documentElement; d.classList.add('js'); try {{ var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {{ var n = performance.getEntriesByType('navigation')[0]; if (!sessionStorage.getItem('pw-intro') || (n && n.type === 'reload')) {{ d.classList.add('play-intro'); sessionStorage.setItem('pw-intro', '1'); }} }} }} catch (e) {{}} }})();</script>
   <link rel="stylesheet" href="/assets/style.css">
-  <script src="/assets/site.js" defer></script>{extra_head}
+  <script src="/assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -173,9 +299,9 @@ def build(name, src):
         title=html.escape(m['title'], quote=True),
         description=html.escape(m['description'], quote=True),
         robots='\n  <meta name="robots" content="noindex">' if m.get('noindex') else '',
-        extra_head='\n  <script src="/assets/world.js" defer></script>' if m.get('world') else '',
     )
-    page += nav(current) + '\n  <main id="main"' + (' class="' + m['main'] + '"' if m.get('main') else '') + '>\n' + body.rstrip() + '\n  </main>\n' + footer(current)
+    body = re.sub(r'\{\{blocks:(\w+)\}\}', lambda mm: _scene(mm.group(1)), body)
+    page += loader() + nav(current) + '\n  <main id="main"' + (' class="' + m['main'] + '"' if m.get('main') else '') + '>\n' + body.rstrip() + '\n  </main>\n' + footer(current)
     (ROOT / f'{name}.html').write_text(page)
     print('built', f'{name}.html')
 

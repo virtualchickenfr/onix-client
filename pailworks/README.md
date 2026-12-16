@@ -5,13 +5,12 @@ Plain HTML, CSS and JavaScript. Hosted on Vercel.
 
 | File | What it is |
 |---|---|
-| `index.html` | Start page: hero with the live 3D scene, what we build, what's included, steps, prices |
+| `index.html` | Start page: hero with the block island and typing config, what we build, what's included, steps, prices |
 | `pricing.html`, `process.html`, `faq.html` | Packages and comparison, the four steps, questions and answers |
 | `request.html` | The request form |
 | `imprint.html`, `privacy.html` | Imprint and privacy policy: **templates with placeholders** |
 | `404.html` | Page not found |
 | `assets/style.css`, `assets/site.js` | Design and behaviour |
-| `assets/world.js` | The block landscape: a real-time ray tracer in WebGL2 (own code, no game assets) |
 | `api/request.js` | Receives the request form and posts it to Discord (Vercel Function) |
 | `fonts/` | Geist, Geist Mono, Instrument Serif: self-hosted, SIL Open Font License |
 | `vercel.json` | Clean URLs (`/privacy` instead of `/privacy.html`) and security headers |
@@ -28,15 +27,18 @@ python3 tools/build.py
 
 and commit the generated files too. Python 3.12 or newer, no packages needed.
 
-## The landscape
+## Blocks and animation
 
-The scenes in the hero and the dark call-to-action bands are not videos or screenshots. `assets/world.js` draws them
-live: blocks, sun shadows, water reflections, clouds. A `<canvas class="world" data-look="golden">` (or `dusk`)
-is all a page needs. It pauses when it is off screen, lowers its resolution on slow devices, and shows a single
-still frame when the visitor prefers reduced motion. Without WebGL2 a warm gradient is shown instead.
+All block pictures are drawn in code: `tools/build.py` turns the layouts in `_scene()` into isometric SVG
+(no images, no game assets). In a page source, `{{blocks:hero}}`, `{{blocks:cta}}` or `{{blocks:trio}}` places one.
+Blocks stack themselves when they scroll into view; the orange block floats.
 
-To use your own shader screenshots instead, put the image in `assets/` and replace the canvas with an `<img>` inside
-the same `.scene-frame`. Only use pictures you took yourself or have permission to use.
+- **Loading screen:** shown on the first page of a visit and on reload (a block builds itself, the name and a bar
+  fill in), then the page opens. Later pages in the same visit open straight away.
+- **On the page:** headlines appear word by word, the config in the hero types itself, prices count up,
+  the steps line draws, a ticker runs, the nav has a sliding highlight and cards get a light under the pointer.
+- Everything is CSS plus a little JavaScript in `assets/site.js`. Visitors who turn off motion in their system
+  settings get the finished page without movement.
 
 ## Before going live
 

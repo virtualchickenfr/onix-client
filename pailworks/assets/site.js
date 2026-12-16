@@ -49,20 +49,124 @@
     window.matchMedia('(min-width: 821px)').addEventListener('change', function () { setMenu(false); });
   }
 
+  /* ---------- run something once, when an element comes into view ---------- */
+  var hasIO = 'IntersectionObserver' in window;
+  function onSeen(el, fn, margin) {
+    if (!hasIO || reduceMotion) { fn(el); return; }
+    var o = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { o.unobserve(e.target); fn(e.target); } });
+    }, { rootMargin: margin || '0px 0px -8% 0px', threshold: 0.08 });
+    o.observe(el);
+  }
+  var introDelay = root.classList.contains('play-intro') ? 1300 : 0;
+
   /* ---------- entrance motion (once per element) ---------- */
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-in');
-          io.unobserve(e.target);
-        }
+  document.querySelectorAll('.reveal').forEach(function (el) {
+    onSeen(el, function () {
+      el.classList.add('is-in');
+      if (el.classList.contains('draw')) el.classList.add('drawn');
+      // once it has arrived, drop the entrance styles so hover effects react without delay
+      var done = function (ev) {
+        if (ev && ev.target !== el) return;
+        el.classList.remove('reveal', 'is-in');
+        el.classList.add('seen');
+        el.removeEventListener('transitionend', done);
+      };
+      if (reduceMotion) done(); else el.addEventListener('transitionend', done);
+    });
+  });
+  document.querySelectorAll('[data-split]').forEach(function (h) {
+    onSeen(h, function () { h.classList.add('is-split'); }, '0px 0px -4% 0px');
+  });
+  document.querySelectorAll('.blocks:not(.blocks-loader)').forEach(function (b) {
+    onSeen(b, function () { b.classList.add('is-on'); }, '0px 0px -10% 0px');
+  });
+
+  /* ---------- the loading screen removes itself when it is done ---------- */
+  var loader = document.querySelector('.loader');
+  if (loader && introDelay) setTimeout(function () { loader.remove(); }, 2000);
+
+  /* ---------- the example editor types its config line by line ---------- */
+  var editor = document.querySelector('.stage .editor');
+  if (editor && !reduceMotion) {
+    var at = introDelay + 950;
+    editor.querySelectorAll('.ln').forEach(function (ln) {
+      var n = Math.max(1, ln.textContent.length);
+      var dur = Math.max(140, n * 26);
+      ln.style.setProperty('--n', n);
+      ln.style.setProperty('--d', at + 'ms');
+      ln.style.setProperty('--dur', dur + 'ms');
+      at += dur + 90;
+    });
+    editor.style.setProperty('--end', (at + 150) + 'ms');
+    editor.classList.add('is-typing');
+  }
+
+  /* ---------- prices count up when they come into view ---------- */
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    var target = Number(el.dataset.count);
+    if (!target || reduceMotion) return;
+    el.textContent = '0';
+    onSeen(el, function () {
+      var start = performance.now() + 150, dur = 900 + Math.min(target, 100) * 4;
+      requestAnimationFrame(function step(now) {
+        var p = Math.min(1, Math.max(0, (now - start) / dur));
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(step);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-in'); });
+    });
+  });
+
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* ---------- a soft light follows the pointer over cards ---------- */
+  if (finePointer) {
+    document.querySelectorAll('.tile, .card, .plan, .list-card, .price-chip').forEach(function (el) {
+      el.classList.add('spot');
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  /* ---------- the hero world leans a little towards the pointer ---------- */
+  var stage = document.querySelector('.stage-frame');
+  if (stage && finePointer && !reduceMotion) {
+    stage.addEventListener('pointermove', function (e) {
+      var r = stage.getBoundingClientRect();
+      stage.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+      stage.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+    });
+    stage.addEventListener('pointerleave', function () {
+      stage.style.setProperty('--px', 0);
+      stage.style.setProperty('--py', 0);
+    });
+  }
+
+  /* ---------- nav: a pill slides to the link under the pointer ---------- */
+  var links = document.querySelector('.nav-links');
+  if (links && finePointer) {
+    var pill = document.createElement('span');
+    pill.className = 'nav-pill';
+    pill.setAttribute('aria-hidden', 'true');
+    links.insertBefore(pill, links.firstChild);
+    links.classList.add('has-pill');
+    var current = links.querySelector('[aria-current="page"]');
+    var moveTo = function (a, instant) {
+      if (!a) { pill.style.opacity = '0'; return; }
+      if (instant) pill.style.transition = 'none';
+      pill.style.width = a.offsetWidth + 'px';
+      pill.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+      pill.style.opacity = '1';
+      if (instant) { void pill.offsetWidth; pill.style.transition = ''; }
+    };
+    moveTo(current, true);
+    links.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { moveTo(a); });
+    });
+    links.addEventListener('pointerleave', function () { moveTo(current); });
   }
 
   /* ---------- nav hairline after scrolling ---------- */

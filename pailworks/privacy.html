@@ -14,12 +14,20 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <script>(function () { document.documentElement.classList.add('js'); try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();</script>
+  <script>(function () { var d = document.documentElement; d.classList.add('js'); try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { var n = performance.getEntriesByType('navigation')[0]; if (!sessionStorage.getItem('pw-intro') || (n && n.type === 'reload')) { d.classList.add('play-intro'); sessionStorage.setItem('pw-intro', '1'); } } } catch (e) {} })();</script>
   <link rel="stylesheet" href="/assets/style.css">
   <script src="/assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <svg class="blocks blocks-loader" viewBox="-30 -2 60 68" aria-hidden="true"><g class="b pail" style="--o:0"><g class="bob"><polygon class="t" points="0.0,0.0 28.0,16.0 0.0,32.0 -28.0,16.0"/><polygon class="l" points="-28.0,16.0 0.0,32.0 0.0,64.0 -28.0,48.0"/><polygon class="r" points="0.0,32.0 28.0,16.0 28.0,48.0 0.0,64.0"/><polygon class="dk" points="0.0,16.0 7.0,20.0 0.0,24.0 -7.0,20.0"/><polygon class="dk" points="0.0,8.0 7.0,12.0 0.0,16.0 -7.0,12.0"/><polygon class="dk" points="0.0,0.0 7.0,4.0 0.0,8.0 -7.0,4.0"/><polygon class="lt" points="-7.0,4.0 0.0,8.0 -7.0,12.0 -14.0,8.0"/><polygon class="lt" points="7.0,12.0 14.0,16.0 7.0,20.0 0.0,16.0"/><polygon class="dk" points="-28.0,40.0 -21.0,44.0 -21.0,52.0 -28.0,48.0"/><polygon class="dk" points="-7.0,52.0 0.0,56.0 0.0,64.0 -7.0,60.0"/><polygon class="dk" points="-7.0,44.0 0.0,48.0 0.0,56.0 -7.0,52.0"/><polygon class="lt" points="-7.0,36.0 0.0,40.0 0.0,48.0 -7.0,44.0"/><polygon class="lt" points="-21.0,20.0 -14.0,24.0 -14.0,32.0 -21.0,28.0"/><polygon class="dk" points="14.0,40.0 21.0,36.0 21.0,44.0 14.0,48.0"/><polygon class="dk" points="7.0,44.0 14.0,40.0 14.0,48.0 7.0,52.0"/><polygon class="dk" points="21.0,44.0 28.0,40.0 28.0,48.0 21.0,52.0"/><polygon class="lt" points="14.0,24.0 21.0,20.0 21.0,28.0 14.0,32.0"/><polygon class="lt" points="0.0,40.0 7.0,36.0 7.0,44.0 0.0,48.0"/></g></g></svg>
+      <p class="loader-word"><span style="--k:0">P</span><span style="--k:1">a</span><span style="--k:2">i</span><span style="--k:3">l</span><span style="--k:4">w</span><span style="--k:5">o</span><span style="--k:6">r</span><span style="--k:7">k</span><span style="--k:8">s</span></p>
+      <div class="loader-bar"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></div>
+    </div>
+  </div>
 
   <header class="nav" id="nav">
     <div class="nav-inner">
