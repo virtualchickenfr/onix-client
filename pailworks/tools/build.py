@@ -75,8 +75,24 @@ ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15
 ISO_W, ISO_H, ISO_D = 28, 16, 32
 
 
+def _n(v):
+    return f'{v:.1f}'.rstrip('0').rstrip('.').replace('-0', '0') if round(v, 1) != 0 else '0'
+
+
 def _pt(p):
-    return f'{p[0]:.1f},{p[1]:.1f}'
+    return f'{_n(p[0])},{_n(p[1])}'
+
+
+_FILLS = {
+    't': 'fill:var(--ft);stroke:var(--ft)', 'l': 'fill:var(--fl);stroke:var(--fl)', 'r': 'fill:var(--fr);stroke:var(--fr)',
+    'dk': 'fill:rgba(0,0,0,.09)', 'lt': 'fill:rgba(255,255,255,.1)', 'rim-l': 'fill:#739541', 'rim-r': 'fill:#5d7d33',
+}
+
+
+def _inline(svg):
+    for cls, style in _FILLS.items():
+        svg = svg.replace(f'class="{cls}"', f'style="{style}"')
+    return svg.replace('<polygon ', '<polygon stroke-width=".7" stroke-linejoin="round" ')
 
 
 def _cube(x, y, z, mat, rng):
@@ -102,21 +118,25 @@ def _cube(x, y, z, mat, rng):
         'l': (t3, (ISO_W, ISO_H), (0, ISO_D)),
         'r': (t2, (ISO_W, -ISO_H), (0, ISO_D)),
     }
+    # every texel class of one cube goes into a single path, which keeps the page small
+    groups = {}
+    sub = lambda pts: 'M' + 'L'.join(_pt(p).replace(',', ' ') for p in pts) + 'Z'
     for f, (o, du, dv) in spans.items():
         if mat == 'grass' and f != 't':
             # the green rim on the sides of a grass block
             for i in range(4):
                 h = 1 if rng.random() < 0.5 else 0
-                out.append(f'<polygon class="rim-{f}" points="{" ".join(_pt(p) for p in cell(o, du, dv, i, h))}"/>')
+                groups.setdefault(f'rim-{f}', []).append(sub(cell(o, du, dv, i, h)))
                 if h:
-                    out.append(f'<polygon class="rim-{f}" points="{" ".join(_pt(p) for p in cell(o, du, dv, i, 0))}"/>')
+                    groups[f'rim-{f}'].append(sub(cell(o, du, dv, i, 0)))
         cells = [(i, j) for i in range(4) for j in range(4)]
         rng.shuffle(cells)
         for k, (i, j) in enumerate(cells[:5]):
             if mat == 'grass' and f != 't' and j < 2:
                 continue
-            cls = 'dk' if k < 3 else 'lt'
-            out.append(f'<polygon class="{cls}" points="{" ".join(_pt(p) for p in cell(o, du, dv, i, j))}"/>')
+            groups.setdefault('dk' if k < 3 else 'lt', []).append(sub(cell(o, du, dv, i, j)))
+    for cls, subs in groups.items():
+        out.append(f'<path class="{cls}" d="{"".join(subs)}"/>')
     return ''.join(out), [t0, t1, t2, t3, down(t1), down(t2), down(t3)]
 
 
@@ -161,11 +181,23 @@ def _scene(name):
     rng = random.Random(7 if name == 'hero' else 11)
     build_order = {id(b): i for i, b in enumerate(sorted(c, key=lambda b: (b[2], b[0] + b[1])))}
     parts, pts = [], []
+    # each block is drawn a few times at the origin and then reused: one texture variant per <use>
+    defs = []
+    if c:
+        for kind, count in ((('c', 1), ('g', 1)) if name == 'trio' else (('c', 3), ('g', 2))):
+            for v in range(count):
+                svg, _ = _cube(0, 0, 0, 'grass' if kind == 'g' else 'other', rng)
+                defs.append(f'<g id="{name}-{kind}{v}">{_inline(svg)}</g>')
     for b in sorted(c, key=lambda b: (b[0] + b[1] + b[2], b[2])):
-        svg, p = _cube(*b, rng)
+        _, p = _cube(*b, rng)
         pts += p
         o = build_order[id(b)]
-        parts.append(f'<g class="b m-{b[3]}" style="--o:{o}">{svg}</g>')
+        kind, count = ('g', 2) if b[3] == 'grass' else ('c', 3)
+        if name == 'trio':
+            count = 1
+        ux, uy = (b[0] - b[1]) * ISO_W, (b[0] + b[1]) * ISO_H - b[2] * ISO_D
+        use = f'<use href="#{name}-{kind}{rng.randrange(count)}" x="{_n(ux)}" y="{_n(uy)}"/>'
+        parts.append(f'<g class="b m-{b[3]}" style="--o:{o}">{use}</g>')
     svg, p = _cube(*pail, 'pail', rng)
     pts += p
     # the floating orange block: our "plugin", with a few sparks rising from it
@@ -178,7 +210,7 @@ def _scene(name):
     xs, ys = [q[0] for q in pts], [q[1] for q in pts]
     pad = 24 if name != 'loader' else 2
     vb = f'{min(xs) - pad:.0f} {min(ys) - pad - (14 if name != "loader" else 0):.0f} {max(xs) - min(xs) + 2 * pad:.0f} {max(ys) - min(ys) + 2 * pad:.0f}'
-    return f'<svg class="blocks blocks-{name}" viewBox="{vb}" aria-hidden="true">{"".join(parts)}</svg>'
+    return f'<svg class="blocks blocks-{name}" viewBox="{vb}" aria-hidden="true">{f'<defs>{"".join(defs)}</defs>' if defs else ''}{"".join(parts)}</svg>'
 
 
 def loader():
