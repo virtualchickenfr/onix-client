@@ -20,15 +20,23 @@ path: /
           </div>
         </div>
 
+        <div class="picker" role="group" aria-label="Choose an example plugin">
+          <span class="picker-label">Try an example</span>
+          <button type="button" class="pick" data-example="auction" aria-pressed="true">Auction house</button>
+          <button type="button" class="pick" data-example="kits" aria-pressed="false">Kits</button>
+          <button type="button" class="pick" data-example="command" aria-pressed="false">Discord command</button>
+          <button type="button" class="pick" data-example="network" aria-pressed="false">Network chat</button>
+        </div>
+
         <div class="stage">
-          <div class="editor" aria-label="Example: the config file of a custom auction house plugin" role="img">
+          <div class="editor" role="group" aria-label="Example plugin files">
             <div class="editor-bar">
               <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="tab is-active">config.yml</span>
-              <span class="tab">plugin.yml</span>
+              <button type="button" class="tab is-active" data-file="0" aria-pressed="true">config.yml</button>
+              <button type="button" class="tab" data-file="1" aria-pressed="false">plugin.yml</button>
               <span class="editor-tag">Example</span>
             </div>
-            <pre class="code"><code><span class="ln"><span class="c"># AuctionHouse · every value can be changed</span></span>
+            <pre class="code" tabindex="0"><code><span class="ln"><span class="c"># AuctionHouse · every value can be changed</span></span>
 <span class="ln"><span class="k">auction</span>:</span>
 <span class="ln">  <span class="k">max-listings-per-player</span>: <span class="n">5</span></span>
 <span class="ln">  <span class="k">duration</span>: <span class="s">48h</span></span>
@@ -37,23 +45,24 @@ path: /
 <span class="ln">  <span class="k">sold</span>: <span class="s">"&lt;gold&gt;&lt;buyer&gt; bought your &lt;item&gt;!"</span></span></code></pre>
             <div class="editor-foot">
               <span class="status"><i aria-hidden="true"></i><span class="st-busy">Building…</span><span class="st-done">Compiles for Paper 1.21 · Folia-safe</span></span>
-              <span class="mono">AuctionHouse-1.0.0.jar</span>
+              <span class="mono jar">AuctionHouse-1.0.0.jar</span>
             </div>
           </div>
-          <aside class="quote" aria-label="Example quote for this plugin">
+          <aside class="quote" aria-label="Example quote for this plugin" aria-live="polite">
             <p class="quote-label">Example quote</p>
-            <p class="quote-title">Auction house</p>
+            <p class="quote-title" data-q="title">Auction house</p>
             <dl class="quote-terms">
-              <div style="--r:0"><dt>Package</dt><dd>System</dd></div>
-              <div style="--r:1"><dt>Price</dt><dd>€<span data-count="35">35</span></dd></div>
-              <div style="--r:2"><dt>Delivery</dt><dd>3–5 days</dd></div>
-              <div style="--r:3"><dt>Bug fixes</dt><dd>30 days</dd></div>
+              <div style="--r:0"><dt>Package</dt><dd data-q="package">System</dd></div>
+              <div style="--r:1"><dt>Price</dt><dd>€<span data-count="35" data-q="price">35</span></dd></div>
+              <div style="--r:2"><dt>Delivery</dt><dd data-q="delivery">3–5 days</dd></div>
+              <div style="--r:3"><dt>Bug fixes</dt><dd data-q="fixes">30 days</dd></div>
             </dl>
             <ul class="quote-list">
               <li style="--r:4">Full source code</li>
               <li style="--r:5">config.yml for every message</li>
               <li style="--r:6">Setup guide</li>
             </ul>
+            <a class="link-arrow quote-cta" href="/request?package=System" data-q="link">Request something like this {{arrow}}</a>
           </aside>
         </div>
       </div>
@@ -69,15 +78,15 @@ path: /
         <header class="section-head reveal">
           <p class="eyebrow">What we build</p>
           <h2 data-split>If your server needs it, we can <em>write</em> it.</h2>
-          <p class="sub">A few of the things server owners ask for most. Your idea doesn’t have to fit a box: describe it and we’ll tell you what it takes.</p>
+          <p class="sub">A few of the things server owners ask for most. Tap one to start a request, or describe your own idea and we’ll tell you what it takes.</p>
         </header>
         <div class="tiles">
-          <article class="tile reveal" style="--i:0">{{icon:coin}}<h3>Economy &amp; shops</h3><p>Currencies, shops, auction houses and sell signs, with Vault support.</p></article>
-          <article class="tile reveal" style="--i:1">{{icon:chest}}<h3>Menus &amp; GUIs</h3><p>Chest menus your players understand at a glance, and you can rearrange in the config.</p></article>
-          <article class="tile reveal" style="--i:2">{{icon:sword}}<h3>Minigames</h3><p>Arenas, queues, teams, kits, scoreboards and rewards at the end of a round.</p></article>
-          <article class="tile reveal" style="--i:3">{{icon:network}}<h3>Networks</h3><p>Velocity and BungeeCord plugins that keep players, chat and data in sync across servers.</p></article>
-          <article class="tile reveal" style="--i:4">{{icon:hammer}}<h3>Staff tools</h3><p>Moderation, logs, reports and the small commands that save your team time every day.</p></article>
-          <article class="tile reveal" style="--i:5">{{icon:gem}}<h3>Custom mechanics</h3><p>New items, abilities, events and world features that make your server feel like yours.</p></article>
+          <a class="tile reveal" style="--i:0" href="/request?topic=economy">{{icon:coin}}<h3>Economy &amp; shops</h3><p>Currencies, shops, auction houses and sell signs, with Vault support.</p><span class="tile-go">Request this {{arrow}}</span></a>
+          <a class="tile reveal" style="--i:1" href="/request?topic=menus">{{icon:chest}}<h3>Menus &amp; GUIs</h3><p>Chest menus your players understand at a glance, and you can rearrange in the config.</p><span class="tile-go">Request this {{arrow}}</span></a>
+          <a class="tile reveal" style="--i:2" href="/request?topic=minigames">{{icon:sword}}<h3>Minigames</h3><p>Arenas, queues, teams, kits, scoreboards and rewards at the end of a round.</p><span class="tile-go">Request this {{arrow}}</span></a>
+          <a class="tile reveal" style="--i:3" href="/request?topic=networks">{{icon:network}}<h3>Networks</h3><p>Velocity and BungeeCord plugins that keep players, chat and data in sync across servers.</p><span class="tile-go">Request this {{arrow}}</span></a>
+          <a class="tile reveal" style="--i:4" href="/request?topic=staff">{{icon:hammer}}<h3>Staff tools</h3><p>Moderation, logs, reports and the small commands that save your team time every day.</p><span class="tile-go">Request this {{arrow}}</span></a>
+          <a class="tile reveal" style="--i:5" href="/request?topic=mechanics">{{icon:gem}}<h3>Custom mechanics</h3><p>New items, abilities, events and world features that make your server feel like yours.</p><span class="tile-go">Request this {{arrow}}</span></a>
         </div>
       </div>
     </section>
@@ -141,7 +150,7 @@ path: /
             <p class="eyebrow">Pricing</p>
             <h2 data-split>Six fixed prices. No hourly surprises.</h2>
           </div>
-          <a class="link-arrow" href="/pricing">Compare packages {{arrow}}</a>
+          <a class="link-arrow" href="/pricing#finder">Find your package {{arrow}}</a>
         </header>
         <div class="price-strip">
           <a class="price-chip reveal" style="--i:0" href="/pricing#plans"><span>Fix</span><strong>€<span data-count="3">3</span></strong><em>1–2 days</em></a>

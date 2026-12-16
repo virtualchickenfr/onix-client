@@ -57,12 +57,43 @@
       </div>
     </header>
 
+    <!-- Package finder: a few switches pick the package that fits (site.js) -->
+    <section class="finder-wrap" id="finder" aria-labelledby="finder-title">
+      <div class="container">
+        <div class="finder reveal">
+          <div class="finder-q">
+            <p class="eyebrow">Package finder</p>
+            <h2 id="finder-title">Which one fits your idea?</h2>
+            <p class="finder-help">Switch on what’s true. The package updates as you go.</p>
+            <div class="switches">
+              <label class="switch"><input type="checkbox" data-q="fix"><span class="track" aria-hidden="true"></span><span class="switch-text">It’s a change to a plugin I already have</span></label>
+              <label class="switch"><input type="checkbox" data-q="gui"><span class="track" aria-hidden="true"></span><span class="switch-text">It needs a menu (GUI)</span></label>
+              <label class="switch"><input type="checkbox" data-q="system"><span class="track" aria-hidden="true"></span><span class="switch-text">It’s a whole system, like a shop, quests or ranks</span></label>
+              <label class="switch"><input type="checkbox" data-q="db"><span class="track" aria-hidden="true"></span><span class="switch-text">It saves data in a database (MySQL or SQLite)</span></label>
+              <label class="switch"><input type="checkbox" data-q="network"><span class="track" aria-hidden="true"></span><span class="switch-text">It runs across several servers</span></label>
+            </div>
+          </div>
+          <div class="finder-result" aria-live="polite">
+            <p class="finder-label">Your package</p>
+            <p class="finder-name" data-r="name">Command</p>
+            <p class="finder-price"><span class="cur">€</span><span data-r="price">7</span></p>
+            <dl class="finder-terms">
+              <div><dt>Delivery</dt><dd data-r="delivery">1–2 days</dd></div>
+              <div><dt>Bug fixes</dt><dd data-r="fixes">14 days</dd></div>
+            </dl>
+            <a class="btn btn-primary btn-block" href="/request?package=Command" data-r="link"><span data-r="name2">Choose Command</span> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+            <p class="finder-note">Just a guide. We confirm the package with your quote.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- The six packages. Price, delivery time and bug-fix period are final.
          The package NAMES and the one-line SCOPES are placeholders: replace them with the real contents. -->
     <section class="section" id="plans">
       <div class="container">
         <div class="plans">
-          <article class="plan reveal" style="--i:0">
+          <article class="plan reveal" style="--i:0" data-plan="Fix">
             <header>
               <h3>Fix</h3>
               <p class="price"><span class="cur">€</span><span data-count="3">3</span></p>
@@ -75,7 +106,7 @@
             <a class="btn btn-quiet plan-btn" href="/request?package=Fix">Choose Fix</a>
           </article>
 
-          <article class="plan reveal" style="--i:1">
+          <article class="plan reveal" style="--i:1" data-plan="Command">
             <header>
               <h3>Command</h3>
               <p class="price"><span class="cur">€</span><span data-count="7">7</span></p>
@@ -88,7 +119,7 @@
             <a class="btn btn-quiet plan-btn" href="/request?package=Command">Choose Command</a>
           </article>
 
-          <article class="plan reveal" style="--i:2">
+          <article class="plan reveal" style="--i:2" data-plan="Feature">
             <header>
               <h3>Feature</h3>
               <p class="price"><span class="cur">€</span><span data-count="15">15</span></p>
@@ -101,7 +132,7 @@
             <a class="btn btn-quiet plan-btn" href="/request?package=Feature">Choose Feature</a>
           </article>
 
-          <article class="plan reveal" style="--i:3">
+          <article class="plan reveal" style="--i:3" data-plan="System">
             <header>
               <h3>System</h3>
               <p class="price"><span class="cur">€</span><span data-count="35">35</span></p>
@@ -114,7 +145,7 @@
             <a class="btn btn-quiet plan-btn" href="/request?package=System">Choose System</a>
           </article>
 
-          <article class="plan reveal" style="--i:4">
+          <article class="plan reveal" style="--i:4" data-plan="Advanced">
             <header>
               <h3>Advanced</h3>
               <p class="price"><span class="cur">€</span><span data-count="59">59</span></p>
@@ -127,7 +158,7 @@
             <a class="btn btn-quiet plan-btn" href="/request?package=Advanced">Choose Advanced</a>
           </article>
 
-          <article class="plan reveal" style="--i:5">
+          <article class="plan reveal" style="--i:5" data-plan="Network">
             <header>
               <h3>Network</h3>
               <p class="price"><span class="cur">€</span><span data-count="79">79</span></p>

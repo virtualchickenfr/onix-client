@@ -85,34 +85,253 @@
 
   /* ---------- the example editor types its config line by line ---------- */
   var editor = document.querySelector('.stage .editor');
-  if (editor && !reduceMotion) {
-    var at = introDelay + 550;
+  function typeLines(start, speed) {
+    if (!editor || reduceMotion) return;
+    editor.classList.remove('is-typing');
+    void editor.offsetWidth; // restart the animation
+    var at = start;
     editor.querySelectorAll('.ln').forEach(function (ln) {
       var n = Math.max(1, ln.textContent.length);
-      var dur = Math.max(120, n * 18);
+      var dur = Math.max(80, n * speed);
       ln.style.setProperty('--n', n);
       ln.style.setProperty('--d', at + 'ms');
       ln.style.setProperty('--dur', dur + 'ms');
-      at += dur + 60;
+      at += dur + 40;
     });
     editor.style.setProperty('--end', (at + 150) + 'ms');
     editor.classList.add('is-typing');
   }
+  typeLines(introDelay + 550, 18);
 
-  /* ---------- prices count up when they come into view ---------- */
+  /* ---------- numbers count up (prices when they come into view, and on change) ---------- */
+  function countTo(el, target, from) {
+    if (reduceMotion) { el.textContent = String(target); return; }
+    from = from || 0;
+    var start = performance.now(), dur = 500 + Math.min(Math.abs(target - from), 100) * 4;
+    requestAnimationFrame(function step(now) {
+      var p = Math.min(1, Math.max(0, (now - start) / dur));
+      el.textContent = String(Math.round(from + (target - from) * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step);
+    });
+  }
   document.querySelectorAll('[data-count]').forEach(function (el) {
     var target = Number(el.dataset.count);
     if (!target || reduceMotion) return;
     el.textContent = '0';
-    onSeen(el, function () {
-      var start = performance.now() + 150, dur = 900 + Math.min(target, 100) * 4;
-      requestAnimationFrame(function step(now) {
-        var p = Math.min(1, Math.max(0, (now - start) / dur));
-        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(step);
+    onSeen(el, function () { setTimeout(function () { countTo(el, target, 0); }, 150); });
+  });
+
+  /* ---------- packages: one list for the example quotes and the package finder ---------- */
+  var PACKAGES = {
+    Fix: { price: 3, delivery: '1–2 days', fixes: 'Not included' },
+    Command: { price: 7, delivery: '1–2 days', fixes: '14 days' },
+    Feature: { price: 15, delivery: '3–5 days', fixes: '21 days' },
+    System: { price: 35, delivery: '3–5 days', fixes: '30 days' },
+    Advanced: { price: 59, delivery: '1–2 weeks', fixes: '45 days' },
+    Network: { price: 79, delivery: '1–2 weeks', fixes: '60 days' }
+  };
+
+  /* ---------- home: switch between example plugins and their files ---------- */
+  // the code is written here, by us: it is safe to put it in as HTML
+  function k(t) { return '<span class="k">' + t + '</span>'; }
+  function s(t) { return '<span class="s">' + t + '</span>'; }
+  function n(t) { return '<span class="n">' + t + '</span>'; }
+  function c(t) { return '<span class="c">' + t + '</span>'; }
+  var EXAMPLES = {
+    auction: {
+      title: 'Auction house', pkg: 'System', jar: 'AuctionHouse-1.0.0.jar', status: 'Compiles for Paper 1.21 · Folia-safe',
+      files: [
+        ['config.yml', [
+          c('# AuctionHouse · every value can be changed'),
+          k('auction') + ':',
+          '  ' + k('max-listings-per-player') + ': ' + n('5'),
+          '  ' + k('duration') + ': ' + s('48h'),
+          '  ' + k('tax-percent') + ': ' + n('2.5'),
+          k('messages') + ':',
+          '  ' + k('sold') + ': ' + s('"&lt;gold&gt;&lt;buyer&gt; bought your &lt;item&gt;!"')
+        ]],
+        ['plugin.yml', [
+          k('name') + ': ' + s('AuctionHouse'),
+          k('version') + ': ' + s('1.0.0'),
+          k('main') + ': ' + s('dev.pailworks.auction.AuctionHouse'),
+          k('api-version') + ': ' + s("'1.21'"),
+          k('folia-supported') + ': ' + n('true'),
+          k('depend') + ': [' + s('Vault') + ']',
+          k('commands') + ':',
+          '  ' + k('ah') + ': { ' + k('permission') + ': ' + s('auction.use') + ' }'
+        ]]
+      ]
+    },
+    kits: {
+      title: 'Kits', pkg: 'Feature', jar: 'Kits-1.0.0.jar', status: 'Compiles for Paper 1.21 · GUI included',
+      files: [
+        ['config.yml', [
+          c('# Kits · a menu, cooldowns and items per kit'),
+          k('kits') + ':',
+          '  ' + k('starter') + ':',
+          '    ' + k('cooldown') + ': ' + s('24h'),
+          '    ' + k('items') + ': [' + s('STONE_SWORD') + ', ' + s('BREAD:16') + ']',
+          '  ' + k('vip') + ':',
+          '    ' + k('permission') + ': ' + s('kits.vip'),
+          k('messages') + ':',
+          '  ' + k('claimed') + ': ' + s('"&lt;green&gt;You claimed &lt;kit&gt;!"')
+        ]],
+        ['plugin.yml', [
+          k('name') + ': ' + s('Kits'),
+          k('version') + ': ' + s('1.0.0'),
+          k('main') + ': ' + s('dev.pailworks.kits.Kits'),
+          k('api-version') + ': ' + s("'1.21'"),
+          k('commands') + ':',
+          '  ' + k('kit') + ': { ' + k('permission') + ': ' + s('kits.use') + ' }'
+        ]]
+      ]
+    },
+    command: {
+      title: 'Discord command', pkg: 'Command', jar: 'DiscordLink-1.0.0.jar', status: 'Compiles for Paper and Spigot 1.21',
+      files: [
+        ['config.yml', [
+          c('# /discord · shows the link to your server'),
+          k('command') + ': ' + s('discord'),
+          k('aliases') + ': [' + s('dc') + ', ' + s('invite') + ']',
+          k('cooldown-seconds') + ': ' + n('10'),
+          k('message') + ':',
+          '  - ' + s('"&lt;aqua&gt;Join our Discord:"'),
+          '  - ' + s('"&lt;u&gt;discord.gg/yourserver"')
+        ]],
+        ['plugin.yml', [
+          k('name') + ': ' + s('DiscordLink'),
+          k('version') + ': ' + s('1.0.0'),
+          k('main') + ': ' + s('dev.pailworks.discord.DiscordLink'),
+          k('api-version') + ': ' + s("'1.21'"),
+          k('commands') + ':',
+          '  ' + k('discord') + ': { ' + k('aliases') + ': [' + s('dc') + '] }'
+        ]]
+      ]
+    },
+    network: {
+      title: 'Network chat', pkg: 'Network', jar: 'NetworkChat-1.0.0.jar', status: 'Compiles for Velocity 3.4 · Redis sync',
+      files: [
+        ['config.yml', [
+          c('# NetworkChat · one chat across every server'),
+          k('servers') + ': [' + s('lobby') + ', ' + s('survival') + ', ' + s('skyblock') + ']',
+          k('channels') + ':',
+          '  ' + k('global') + ':',
+          '    ' + k('format') + ': ' + s('"&lt;gray&gt;[&lt;server&gt;] &lt;player&gt;: &lt;msg&gt;"'),
+          '  ' + k('staff') + ':',
+          '    ' + k('permission') + ': ' + s('chat.staff'),
+          k('redis') + ':',
+          '  ' + k('host') + ': ' + s('127.0.0.1')
+        ]],
+        ['velocity-plugin.json', [
+          '{',
+          '  ' + s('"id"') + ': ' + s('"networkchat"') + ',',
+          '  ' + s('"name"') + ': ' + s('"NetworkChat"') + ',',
+          '  ' + s('"version"') + ': ' + s('"1.0.0"') + ',',
+          '  ' + s('"main"') + ': ' + s('"dev.pailworks.chat.NetworkChat"'),
+          '}'
+        ]]
+      ]
+    }
+  };
+
+  var picker = document.querySelector('.picker');
+  var quote = document.querySelector('.stage .quote');
+  if (picker && editor && quote) {
+    var codeEl = editor.querySelector('.code code');
+    var tabs = editor.querySelectorAll('.tab');
+    var q = function (name) { return quote.querySelector('[data-q="' + name + '"]'); };
+    var state = { ex: 'auction', file: 0 };
+    var swapFlip = false;
+
+    var showFile = function () {
+      var lines = EXAMPLES[state.ex].files[state.file][1];
+      codeEl.innerHTML = lines.map(function (l) { return '<span class="ln">' + l + '</span>'; }).join('');
+      typeLines(60, 9);
+    };
+    var showExample = function (id) {
+      var ex = EXAMPLES[id], pkg = PACKAGES[ex.pkg];
+      var oldPrice = Number(q('price').textContent) || 0;
+      state.ex = id;
+      state.file = 0;
+      picker.querySelectorAll('.pick').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.example === id)); });
+      tabs.forEach(function (t, i) {
+        t.textContent = ex.files[i][0];
+        t.classList.toggle('is-active', i === 0);
+        t.setAttribute('aria-pressed', String(i === 0));
+      });
+      editor.querySelector('.st-done').textContent = ex.status;
+      editor.querySelector('.jar').textContent = ex.jar;
+      showFile();
+      q('title').textContent = ex.title;
+      q('package').textContent = ex.pkg;
+      q('delivery').textContent = pkg.delivery;
+      q('fixes').textContent = pkg.fixes;
+      q('link').setAttribute('href', '/request?package=' + ex.pkg);
+      countTo(q('price'), pkg.price, oldPrice);
+      // the rows slide in again: two identical animations, so it restarts every time
+      swapFlip = !swapFlip;
+      quote.classList.remove('swap-a', 'swap-b');
+      quote.classList.add(swapFlip ? 'swap-a' : 'swap-b');
+    };
+
+    picker.addEventListener('click', function (e) {
+      var b = e.target.closest('.pick');
+      if (b && b.dataset.example !== state.ex) showExample(b.dataset.example);
+    });
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        if (state.file === i) return;
+        state.file = i;
+        tabs.forEach(function (o, j) {
+          o.classList.toggle('is-active', i === j);
+          o.setAttribute('aria-pressed', String(i === j));
+        });
+        showFile();
       });
     });
-  });
+  }
+
+  /* ---------- pricing: the package finder ---------- */
+  var finder = document.querySelector('.finder');
+  if (finder) {
+    var boxes = finder.querySelectorAll('input[data-q]');
+    var r = function (name) { return finder.querySelector('[data-r="' + name + '"]'); };
+    var plans = document.querySelectorAll('.plan[data-plan]');
+    var shown = 'Command';
+    var pick = function () {
+      var on = {};
+      boxes.forEach(function (b) { on[b.dataset.q] = b.checked; });
+      var name = on.fix ? 'Fix' : on.network ? 'Network' : on.db ? 'Advanced' : on.system ? 'System' : on.gui ? 'Feature' : 'Command';
+      finder.classList.toggle('is-fix', !!on.fix);
+      return name;
+    };
+    var update = function (first) {
+      var name = pick(), pkg = PACKAGES[name];
+      plans.forEach(function (p) { p.classList.toggle('is-match', !first && p.dataset.plan === name); });
+      // on phones the plans are a swipeable row: bring the matching one into view
+      var row = document.querySelector('.plans');
+      var match = document.querySelector('.plan[data-plan="' + name + '"]');
+      if (!first && row && match && row.scrollWidth > row.clientWidth + 4) {
+        var left = row.scrollLeft + match.getBoundingClientRect().left - row.getBoundingClientRect().left - 16;
+        row.scrollTo({ left: Math.min(left, row.scrollWidth - row.clientWidth), behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+      if (name === shown) return;
+      var price = r('price');
+      countTo(price, pkg.price, Number(price.textContent) || 0);
+      r('name').textContent = name;
+      r('name2').textContent = 'Choose ' + name;
+      r('delivery').textContent = pkg.delivery;
+      r('fixes').textContent = pkg.fixes;
+      r('link').setAttribute('href', '/request?package=' + name);
+      shown = name;
+      var res = finder.querySelector('.finder-result');
+      res.classList.remove('bump');
+      void res.offsetWidth;
+      res.classList.add('bump');
+    };
+    boxes.forEach(function (b) { b.addEventListener('change', function () { update(false); }); });
+    update(true);
+  }
 
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -212,6 +431,18 @@
       if (packageSelect.options[i].value.split(' (')[0].toLowerCase() === wanted.toLowerCase()) packageSelect.selectedIndex = i;
     }
   }
+
+  // the "What we build" tiles link here with ?topic=…: start the description for them
+  var TOPICS = {
+    economy: 'An economy feature: ',
+    menus: 'A menu (GUI) for ',
+    minigames: 'A minigame where ',
+    networks: 'A network plugin for Velocity/BungeeCord that ',
+    staff: 'A staff tool that ',
+    mechanics: 'A custom mechanic: '
+  };
+  var topic = TOPICS[new URLSearchParams(location.search).get('topic')];
+  if (topic && !desc.value) desc.value = topic;
 
   // character count
   function updateCount() {

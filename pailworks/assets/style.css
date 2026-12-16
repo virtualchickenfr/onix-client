@@ -501,6 +501,7 @@ p { margin: 0; text-wrap: pretty; }
   }
   .plans::-webkit-scrollbar { display: none; }
   .plan { scroll-snap-align: start; }
+  .plan:last-child { scroll-snap-align: end; }
 }
 .plan {
   display: flex;
@@ -1126,4 +1127,131 @@ html.play-intro .hero, html.play-intro .page-head, html.play-intro .request-head
   .cta-panel::before { animation: none; }
   .js .quote-terms div, .js .quote-list li, .quote-list li::before { animation: none; }
   .js .reveal .eyebrow::before, .js .eyebrow.reveal::before { transform: none; }
+}
+
+/* ---------- interactive bits ---------- */
+/* home: pick an example plugin */
+.picker { display: none; }
+.js .picker { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin-inline: -2px; }
+.picker::-webkit-scrollbar { display: none; }
+.js .picker { animation: rise 700ms calc(var(--intro, 0ms) + 200ms) var(--ease-out) both; }
+.picker-label { font: 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-right: 6px; white-space: nowrap; }
+.pick {
+  flex: none;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: background-color var(--t-fast) ease, color var(--t-fast) ease, border-color var(--t-fast) ease, transform var(--t-fast) var(--ease-out);
+}
+.pick[aria-pressed='true'] { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
+.pick:active { transform: scale(0.96); }
+@media (hover: hover) { .pick:hover:not([aria-pressed='true']) { border-color: var(--ink-3); color: var(--ink); } }
+@media (max-width: 560px) { .picker-label { display: none; } }
+
+/* the editor tabs are buttons now */
+.tab { border: 0; background: none; font: inherit; cursor: pointer; transition: color var(--t-fast) ease, background-color var(--t-fast) ease; }
+@media (hover: hover) { .tab:hover:not(.is-active) { color: rgba(233, 229, 220, 0.8); } }
+.tab:active { transform: scale(0.96); }
+@media (max-width: 480px) { .tab { padding: 6px 7px; } .editor-bar { gap: 2px; } }
+
+/* the quote: rows slide in again when the example changes */
+.js .quote.swap-a .quote-terms div, .js .quote.swap-a .quote-list li { animation: row-in-a 420ms var(--ease-out) both; animation-delay: calc(var(--r, 0) * 50ms); }
+.js .quote.swap-b .quote-terms div, .js .quote.swap-b .quote-list li { animation: row-in-b 420ms var(--ease-out) both; animation-delay: calc(var(--r, 0) * 50ms); }
+.js .quote.swap-a .quote-title { animation: row-in-a 420ms var(--ease-out) both; }
+.js .quote.swap-b .quote-title { animation: row-in-b 420ms var(--ease-out) both; }
+.quote.swap-a .quote-list li::before, .quote.swap-b .quote-list li::before { animation: none; }
+@keyframes row-in-a { from { opacity: 0; transform: translateX(-10px); } }
+@keyframes row-in-b { from { opacity: 0; transform: translateX(-10px); } }
+.quote-cta { margin-top: 14px; padding-bottom: 0; font-size: 14.5px; color: var(--accent-ink); }
+@media (min-width: 600px) and (max-width: 900px) { .stage .quote-cta { grid-column: 1 / -1; } }
+
+/* home: the "What we build" tiles start a request */
+a.tile { display: block; color: inherit; text-decoration: none; }
+.tile-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 14px; font-weight: 500; color: var(--accent-ink); }
+.tile-go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--t) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .tile-go { opacity: 0; transform: translateY(4px); transition: opacity var(--t) ease, transform var(--t) var(--ease-out); }
+  .tile:hover .tile-go, .tile:focus-visible .tile-go { opacity: 1; transform: none; }
+  .tile:hover .tile-go svg { transform: translateX(3px); }
+}
+
+/* pricing: the package finder */
+.finder-wrap { display: none; }
+.js .finder-wrap { display: block; padding-bottom: clamp(48px, 7vw, 88px); }
+.finder {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: var(--pad);
+  padding: var(--pad);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+@media (max-width: 820px) { .finder { grid-template-columns: 1fr; } }
+.finder-q { padding: 24px 20px 20px; }
+.finder-q h2 { font-size: clamp(28px, 3.4vw, 40px); margin-top: 10px; }
+.finder-help { color: var(--ink-2); font-size: 15px; margin-top: 10px; }
+.switches { display: grid; gap: 4px; margin-top: 22px; }
+.switch { display: flex; align-items: center; gap: 14px; padding: 10px 12px; margin-inline: -12px; border-radius: 12px; cursor: pointer; position: relative; transition: background-color var(--t-fast) ease, opacity var(--t) ease; }
+@media (hover: hover) { .switch:hover { background: var(--sunken); } }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.track { flex: none; width: 44px; height: 26px; border-radius: 999px; background: var(--line-2); position: relative; transition: background-color var(--t) ease; }
+.track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); transition: transform var(--t) var(--ease-out); }
+.switch input:checked + .track { background: var(--accent); }
+.switch input:checked + .track::after { transform: translateX(18px); }
+.switch input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 2px; }
+.switch:active .track::after { width: 24px; }
+.switch input:checked + .track:active::after { transform: translateX(14px); }
+.switch-text { font-size: 15.5px; color: var(--ink); }
+/* a change to an existing plugin is always "Fix": the other switches don't matter then */
+.finder.is-fix .switch:not(:first-child) { opacity: 0.45; }
+.finder-result {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 22px 22px;
+  border-radius: var(--r-md);
+  background: var(--sunken);
+}
+.finder-label { font: 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.finder-name { font: 500 13px var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-ink); margin-top: 16px; }
+.finder-price { font: 400 64px/1 var(--serif); letter-spacing: -0.03em; margin: 8px 0 18px; font-variant-numeric: tabular-nums lining-nums; }
+.finder-price .cur { font-size: 0.5em; vertical-align: 0.62em; margin-right: 2px; color: var(--ink-3); }
+.finder-terms { margin: 0 0 20px; font-size: 14px; }
+.finder-terms div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line-2); }
+.finder-terms dt { color: var(--ink-3); }
+.finder-terms dd { margin: 0; font-weight: 500; }
+.finder-result .btn { margin-top: auto; }
+.finder-note { margin-top: 12px; font-size: 13px; color: var(--ink-3); text-align: center; }
+.finder-result.bump .finder-name, .finder-result.bump .finder-terms dd { animation: bump-in 380ms var(--ease-out); }
+@keyframes bump-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* the plan that fits gets a ring and a label */
+.plan { position: relative; }
+.plan.is-match { box-shadow: 0 0 0 2px var(--accent), var(--shadow-lift); }
+.plan.is-match::before {
+  content: 'Fits your idea';
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: 500 11px var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  animation: pop-label 360ms var(--ease-out);
+}
+@keyframes pop-label { from { opacity: 0; transform: scale(0.8); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .picker, .finder-result.bump .finder-name, .finder-result.bump .finder-terms dd, .plan.is-match::before { animation: none; }
+  .js .quote.swap-a *, .js .quote.swap-b * { animation: none !important; }
 }
