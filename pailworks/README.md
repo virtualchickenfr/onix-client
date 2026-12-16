@@ -11,6 +11,7 @@ Plain HTML, CSS and JavaScript. Hosted on Vercel.
 | `imprint.html`, `privacy.html` | Imprint and privacy policy: **templates with placeholders** |
 | `404.html` | Page not found |
 | `assets/style.css`, `assets/site.js` | Design and behaviour |
+| `assets/interactive.css` | Styles for the example picker (home) and the package finder (pricing) |
 | `api/request.js` | Receives the request form and posts it to Discord (Vercel Function) |
 | `fonts/` | Geist, Geist Mono, Instrument Serif: self-hosted, SIL Open Font License |
 | `vercel.json` | Clean URLs (`/privacy` instead of `/privacy.html`) and security headers |
@@ -19,7 +20,7 @@ Plain HTML, CSS and JavaScript. Hosted on Vercel.
 ## Editing pages
 
 The HTML pages in the root are generated. Edit the source in `tools/pages/` (the page body, plus a short header
-with title, description and path), or the shared head, navigation and footer in `tools/build.py`, then run:
+with title, description and path; `css: interactive` also loads `assets/interactive.css`), or the shared head, navigation and footer in `tools/build.py`, then run:
 
 ```
 python3 tools/build.py

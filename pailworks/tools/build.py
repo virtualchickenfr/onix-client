@@ -165,7 +165,7 @@ HEAD = '''<!DOCTYPE html>
   <link rel="preload" href="/fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>(function () {{ var d = document.documentElement; d.classList.add('js'); try {{ var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {{ var n = performance.getEntriesByType('navigation')[0]; if (!sessionStorage.getItem('pw-intro') || (n && n.type === 'reload')) {{ d.classList.add('play-intro'); sessionStorage.setItem('pw-intro', '1'); }} }} }} catch (e) {{}} }})();</script>
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/style.css">{css}
   <script src="/assets/site.js" defer></script>
 </head>
 <body>
@@ -254,6 +254,7 @@ def build(name, src):
         title=html.escape(m['title'], quote=True),
         description=html.escape(m['description'], quote=True),
         robots='\n  <meta name="robots" content="noindex">' if m.get('noindex') else '',
+        css=''.join(f'\n  <link rel="stylesheet" href="/assets/{c.strip()}.css">' for c in m.get('css', '').split(',') if c.strip()),
     )
     page += loader() + nav(current) + '\n  <main id="main"' + (' class="' + m['main'] + '"' if m.get('main') else '') + '>\n' + body.rstrip() + '\n  </main>\n' + footer(current)
     (ROOT / f'{name}.html').write_text(page)
