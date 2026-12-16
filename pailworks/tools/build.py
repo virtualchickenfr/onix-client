@@ -133,7 +133,7 @@ def _mark():
     svg, pts = _cube(0, 0, 0, 'pail', random.Random(11))
     xs, ys = [q[0] for q in pts], [q[1] for q in pts]
     vb = f'{min(xs) - 2:.0f} {min(ys) - 2:.0f} {max(xs) - min(xs) + 4:.0f} {max(ys) - min(ys) + 4:.0f}'
-    return f'<svg class="blocks blocks-loader" viewBox="{vb}" aria-hidden="true"><g class="b pail"><g class="bob">{svg}</g></g></svg>'
+    return f'<svg class="blocks blocks-loader" viewBox="{vb}" aria-hidden="true"><g class="b pail" style="--o:0"><g class="bob">{svg}</g></g></svg>'
 
 
 def loader():
