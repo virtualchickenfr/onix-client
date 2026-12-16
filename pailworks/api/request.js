@@ -5,7 +5,7 @@
 // The link is a secret: anyone who has it can write into the channel. Never put it in the code.
 
 const MAX = { name: 80, discord: 40, email: 120, package: 40, software: 20, version: 20, budget: 12, deadline: 10, description: 3000 };
-const PACKAGES = ['Not sure yet', 'Fix (€5)', 'Command (€10)', 'Feature (€20)', 'System (€45)', 'Advanced (€75)', 'Network (€100)'];
+const PACKAGES = ['Not sure yet', 'Fix (€3)', 'Command (€7)', 'Feature (€15)', 'System (€35)', 'Advanced (€59)', 'Network (€79)'];
 const SOFTWARE = ['Paper', 'Spigot', 'Folia', 'Velocity', 'BungeeCord'];
 
 // best effort: at most 5 requests per address in 10 minutes (per running instance)
